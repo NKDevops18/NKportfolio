@@ -54,7 +54,7 @@ export const PORTFOLIO_CONFIG = {
   monogram: 'NK',
   tagline: 'Learning. Building. Innovating.',
   email: 'nithish.techops@gmail.com',
-  phone: '+91 6382353395',
+  phone: '+91 8072376681',
   linkedinUrl: 'https://www.linkedin.com/in/nithishj18',
   githubUrl: 'https://github.com/NKDevops18',
   profileImage: '/profile.jpg', // Easily replaceable in public/profile.jpg
