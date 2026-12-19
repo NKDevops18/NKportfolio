@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-obsidian: #1D1015;
+  --color-burgundy-deep: #702B40;
+  --color-rose-berry: #A64C61;
+  --color-rose-mauve: #D28B96;
+  --color-blush-ivory: #F1DDE0;
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #1D1015;
+    color: #F1DDE0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Subtle editorial sage grid background */
+.bg-sage-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 61, 50, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 61, 50, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(52, 61, 50, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: gentle-float 7s ease-in-out 1.5s infinite;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
