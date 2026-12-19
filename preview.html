@@ -1,0 +1,583 @@
+﻿<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nithish Kumar J &mdash; Cloud & DevOps Engineer | ECE Undergraduate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: '#702B40',
+              beige: '#A64C61',
+              'olive-deep': '#F1DDE0',
+              'olive-forest': '#A64C61',
+              'olive-charcoal': '#F1DDE0',
+              sage: '#D28B96',
+              gold: '#D28B96',
+              'grey-muted': '#D28B96',
+            },
+            fontFamily: {
+              heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+              body: ['Inter', '"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', 'DM Sans', system-ui, sans-serif; background-color: #1D1015; color: #F1DDE0; }
+      h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+      .bg-sage-grid {
+        background-image:
+          linear-gradient(to right, rgba(52, 61, 50, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(52, 61, 50, 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+      .glass-card {
+        background: rgba(112, 43, 64, 0.55);
+        border: 1px solid rgba(210, 139, 150, 0.45);
+        backdrop-filter: blur(10px);
+      }
+      @keyframes gentle-float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      .animate-float-slow { animation: gentle-float 6s ease-in-out infinite; }
+      .animate-float-delayed { animation: gentle-float 7s ease-in-out 1.5s infinite; }
+    </style>
+  </head>
+  <body class="bg-[#1D1015] text-[#F1DDE0] antialiased overflow-x-hidden">
+    <!-- Interactive 3D Scroll-Reactive Particle Background -->
+    <canvas id="particle-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#1D1015]/90 backdrop-blur-md border-b border-[#F1DDE0]/10 py-3.5">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-md border border-[#D28B96] bg-[#A64C61] flex items-center justify-center font-mono text-sm font-medium text-[#F1DDE0]">
+            NK
+          </span>
+          <span class="font-heading text-sm sm:text-base font-semibold tracking-[0.14em] text-[#F1DDE0] uppercase">
+            NITHISH KUMAR J
+          </span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#F1DDE0]/90">
+          <a href="#home" class="text-[#F1DDE0] font-semibold">Home</a>
+          <a href="#about" class="hover:text-[#F1DDE0] transition-colors">About</a>
+          <a href="#skills" class="hover:text-[#F1DDE0] transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-[#F1DDE0] transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-[#F1DDE0] transition-colors">Projects</a>
+          <a href="#certifications" class="hover:text-[#F1DDE0] transition-colors">Certifications</a>
+          <a href="#contact" class="hover:text-[#F1DDE0] transition-colors">Contact</a>
+          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-md bg-[#702B40] text-[#F1DDE0] border border-[#D28B96] hover:border-[#D28B96] hover:text-[#F1DDE0]/90 transition-all">
+            Let's Connect
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO (Warm Ivory &mdash; Clean Background + Pleasant Scroll 3D Motion) -->
+    <section id="home" class="relative z-10 min-h-screen flex items-center pt-28 pb-20 bg-transparent overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[#F1DDE0]/15 bg-[#A64C61]/80">
+              <span class="w-2 h-2 rounded-full bg-[#D28B96]"></span>
+              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0] uppercase">
+                HELLO, I'M NITHISH KUMAR J
+              </span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#F1DDE0]">
+              Building the Future Through <span class="text-[#F1DDE0]/90">Cloud, Code &amp; Innovation.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-[#F1DDE0]/90 leading-relaxed max-w-2xl">
+              I'm an Electronics and Communication Engineering student passionate about Cloud Computing, DevOps, automation, and emerging technologies. I enjoy transforming ideas into practical solutions through continuous learning and hands-on experimentation.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#projects" class="px-6 py-3.5 rounded-md bg-[#702B40] text-[#F1DDE0] border border-[#D28B96]/50 font-semibold text-sm border border-[#F1DDE0] hover:border-[#D28B96] hover:text-[#F1DDE0]/90 transition-all shadow-sm">
+                Explore My Work &rarr;
+              </a>
+              <a href="#contact" class="px-6 py-3.5 rounded-md border border-[#F1DDE0]/25 text-[#F1DDE0] font-medium text-sm hover:border-[#D28B96] hover:bg-[#A64C61] transition-all">
+                Let's Connect
+              </a>
+            </div>
+            <div class="flex items-center gap-6 pt-3 border-t border-[#F1DDE0]/10 max-w-md text-sm text-[#F1DDE0]/90">
+              <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="hover:text-[#F1DDE0] transition-colors">LinkedIn</a>
+              <a href="https://github.com/NKDevops18" target="_blank" class="hover:text-[#F1DDE0] transition-colors">GitHub</a>
+              <a href="mailto:nithish.techops@gmail.com" class="hover:text-[#F1DDE0] transition-colors">Email</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-[400px] lg:h-[400px] flex items-center justify-center">
+              <div class="absolute inset-3 rounded-2xl border border-[#D28B96]/40 bg-[#A64C61]/60"></div>
+              <div id="portrait-wrap" class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border-2 border-[#D28B96] bg-[#A64C61] shadow-xl">
+                <img id="portrait-img" src="./public/profile.jpg" alt="Nithish Kumar J" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="animate-float-slow glass-card absolute -top-1 left-4 px-3 py-1.5 rounded-md shadow-sm">
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0] font-medium">CLOUD</span>
+              </div>
+              <div class="animate-float-delayed glass-card absolute top-1/2 -right-4 px-3 py-1.5 rounded-md shadow-sm">
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0] font-medium">DEVOPS</span>
+              </div>
+              <div class="animate-float-slow glass-card absolute -bottom-2 left-10 px-3 py-1.5 rounded-md shadow-sm">
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">AUTOMATION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (Soft Beige) -->
+    <section id="about" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">About</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">A Little About Me</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#F1DDE0]/90">
+            <p>I'm <strong class="text-[#F1DDE0]">Nithish Kumar J</strong>, a third-year Electronics and Communication Engineering student with a growing interest in Cloud Computing and DevOps Engineering.</p>
+            <p>My journey revolves around understanding how technology works, exploring new tools, and developing practical technical skills.</p>
+            <p>Alongside my academic background, I've gained initial industry exposure through an internship in sensor manufacturing and testing.</p>
+            <p>Currently, I'm strengthening my knowledge in Linux, Python, Networking, AWS, Cloud Infrastructure, and DevOps practices.</p>
+            <p class="font-medium text-[#F1DDE0]">I believe in learning by building, experimenting, and consistently improving.</p>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="glass-card p-6 rounded-xl shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">01 &mdash; EDUCATION</span>
+              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Electronics &amp; Communication Engineering</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mt-1">Third-Year Undergraduate</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">02 &mdash; CAREER INTEREST</span>
+              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Cloud Engineering</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mt-1">DevOps &amp; Automation</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">03 &mdash; PROFESSIONAL FOCUS</span>
+              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Continuous Learning</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mt-1">Hands-on Development</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS (Warm Ivory) -->
+    <section id="skills" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Technical Skills</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Tools I Explore &amp; Technologies I Learn</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card p-7 rounded-xl">
+            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Programming &amp; Cloud</h3>
+            <div class="flex flex-wrap gap-2.5 text-sm">
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Python Programming (Basics)</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Web Design &amp; Development</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Networking</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">Linux <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">AWS <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+            </div>
+          </div>
+          <div class="glass-card p-7 rounded-xl">
+            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">DevOps &amp; Tools</h3>
+            <div class="flex flex-wrap gap-2.5 text-sm">
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Git &amp; GitHub</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">DevOps Tools <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">Docker <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+            </div>
+          </div>
+          <div class="glass-card p-7 rounded-xl">
+            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Hardware, IoT &amp; Testing</h3>
+            <div class="flex flex-wrap gap-2.5 text-sm">
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">IoT Systems</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Sensor Testing &amp; Assembly</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Wire Testing &amp; Soldering</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Quality Inspection</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Basic Troubleshooting</span>
+            </div>
+          </div>
+          <div class="glass-card p-7 rounded-xl">
+            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Professional Skills</h3>
+            <div class="flex flex-wrap gap-2.5 text-sm">
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Quick Learning</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Communication Skills</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE (Forest Olive) -->
+    <section id="experience" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90">Experience</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mt-2 mb-12">Where Learning Meets Industry</h2>
+        <div class="p-8 rounded-2xl bg-[#1D1015]/85 border border-[#D28B96]/35 shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#702B40]/10">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#F1DDE0]/90">Engineering Intern</span>
+              <h3 class="text-2xl sm:text-3xl font-bold mt-1">JR Sensing &amp; Technologies</h3>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-mono">
+              <span class="px-3 py-1.5 rounded-md bg-[#A64C61] border border-[#702B40]/15 text-[#F1DDE0]/90">Hosur, Tamil Nadu</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#A64C61] border border-[#D28B96]/40 text-[#F1DDE0]">April 2026 &ndash; Present</span>
+            </div>
+          </div>
+          <p class="mt-6 text-[#F1DDE0]/80">Currently gaining practical industry exposure in sensor manufacturing, testing, and electronic component assembly.</p>
+          <ul class="mt-5 list-disc list-inside grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#F1DDE0]/90 marker:text-[#D28B96]">
+            <li>Temperature sensor testing and assembly.</li>
+            <li>Wire functionality testing and lug assembly.</li>
+            <li>Insulation Resistance (IR) testing and quality inspection.</li>
+            <li>Soldering activities involving Salzer 9K and 9K Black chips.</li>
+            <li>Electronic components, testing procedures, and industrial safety practices.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (Soft Beige &mdash; Space for Future Projects) -->
+    <section id="projects" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Projects</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Things I've Built &amp; Explored</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 01</span>
+              <p class="font-mono text-xs text-[#F1DDE0]/90">Portfolio Architecture &amp; Editorial UI</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">Web Development</span>
+              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">Personal Portfolio Website</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">A responsive professional portfolio showcasing my technical journey, skills, and achievements.</p>
+              <span class="font-mono text-xs text-[#F1DDE0]/90">GitHub &amp; Live Demo link slot</span>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col border-dashed">
+            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 02</span>
+              <p class="font-mono text-xs text-[#F1DDE0]/90">Space Reserved for Upcoming Project</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">Cloud Engineering</span>
+              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">Cloud &amp; DevOps Project</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">Dedicated slot to add your upcoming AWS, Linux, Docker, or CI/CD project.</p>
+              <span class="font-mono text-xs text-[#F1DDE0]/90">Editable in portfolioData.ts</span>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col border-dashed">
+            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 03</span>
+              <p class="font-mono text-xs text-[#F1DDE0]/90">Space Reserved for Upcoming Project</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">IoT &amp; Electronics</span>
+              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">IoT &amp; Sensor Application</h3>
+              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">Dedicated slot to add your upcoming IoT, sensor testing, or hardware project.</p>
+              <span class="font-mono text-xs text-[#F1DDE0]/90">Editable in portfolioData.ts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS (Warm Ivory &mdash; Space for Future Certifications) -->
+    <section id="certifications" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Certifications &amp; Achievements</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Learning Never Stops</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card p-6 rounded-xl border-dashed">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#2B151D] text-[#F1DDE0]/90">In Progress</span>
+            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">Cloud Computing / AWS</h3>
+            <p class="text-sm text-[#F1DDE0]/90 mt-1">Add Issuing Organization &amp; Credential Link</p>
+          </div>
+          <div class="glass-card p-6 rounded-xl border-dashed">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#2B151D] text-[#F1DDE0]/90">In Progress</span>
+            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">DevOps &amp; Linux Fundamentals</h3>
+            <p class="text-sm text-[#F1DDE0]/90 mt-1">Add Issuing Organization &amp; Credential Link</p>
+          </div>
+          <div class="glass-card p-6 rounded-xl">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#702B40] text-[#F1DDE0] border border-[#D28B96]/50">Completed</span>
+            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">Technical Workshops &amp; Internship</h3>
+            <p class="text-sm text-[#F1DDE0]/90 mt-1">JR Sensing &amp; Technologies (2026)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (Warm Ivory) -->
+    <section id="contact" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90">Contact</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-4">Have an Idea? Let's Build Something.</h2>
+        <p class="text-[#F1DDE0]/90 max-w-2xl mb-10">
+          Email: <a href="mailto:nithish.techops@gmail.com" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">nithish.techops@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <span class="text-[#F1DDE0] font-medium">+91 6382353395</span> &nbsp;|&nbsp;
+          LinkedIn: <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">nithishj18</a> &nbsp;|&nbsp;
+          GitHub: <a href="https://github.com/NKDevops18" target="_blank" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">NKDevops18</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER (Forest Olive) -->
+    <footer class="bg-[#A64C61] border-t border-[#702B40]/10 py-10 text-center text-xs text-[#F1DDE0]/90">
+      <p class="font-heading text-sm font-semibold tracking-[0.16em] text-[#F1DDE0] uppercase">NITHISH KUMAR J</p>
+      <p class="font-mono text-[#F1DDE0]/90 mt-1">"Learning. Building. Innovating."</p>
+      <p class="mt-3">&copy; 2026 NITHISH KUMAR J All Rights Reserved.</p>
+    </footer>
+
+    <!-- Three.js Interactive 3D Scroll-Reactive Particle Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      (function () {
+        const canvas = document.getElementById('particle-bg');
+        if (!canvas || !window.THREE) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobile = window.innerWidth < 768;
+        const count = isMobile ? 800 : 2000;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 14);
+
+        const positions = new Float32Array(count * 3);
+        const basePositions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const palette = [
+          new THREE.Color('#38BDF8'),
+          new THREE.Color('#8B5CF6'),
+          new THREE.Color('#D946EF'),
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3;
+          const x = (Math.random() - 0.5) * 28;
+          const y = (Math.random() - 0.5) * 20;
+          const z = (Math.random() - 0.5) * 16;
+          positions[i3] = basePositions[i3] = x;
+          positions[i3 + 1] = basePositions[i3 + 1] = y;
+          positions[i3 + 2] = basePositions[i3 + 2] = z;
+
+          const c = palette[i % palette.length];
+          colors[i3] = c.r;
+          colors[i3 + 1] = c.g;
+          colors[i3 + 2] = c.b;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+          size: isMobile ? 0.08 : 0.07,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.72,
+        });
+
+        const points = new THREE.Points(geometry, material);
+        scene.add(points);
+
+        const lineLimit = isMobile ? 120 : 240;
+        const linePositions = [];
+        for (let i = 0; i < lineLimit; i++) {
+          for (let j = i + 1; j < lineLimit; j++) {
+            const dx = basePositions[i * 3] - basePositions[j * 3];
+            const dy = basePositions[i * 3 + 1] - basePositions[j * 3 + 1];
+            const dz = basePositions[i * 3 + 2] - basePositions[j * 3 + 2];
+            if (dx * dx + dy * dy + dz * dz < 9.5) {
+              linePositions.push(
+                basePositions[i * 3], basePositions[i * 3 + 1], basePositions[i * 3 + 2],
+                basePositions[j * 3], basePositions[j * 3 + 1], basePositions[j * 3 + 2]
+              );
+            }
+          }
+        }
+        const lineGeo = new THREE.BufferGeometry();
+        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.14 });
+        const lines = new THREE.LineSegments(lineGeo, lineMat);
+        scene.add(lines);
+
+        let scrollProgress = 0;
+        let scrollVelocity = 0;
+        let lastScrollY = window.scrollY;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        window.addEventListener('scroll', () => {
+          const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+          const currentY = window.scrollY;
+          scrollVelocity = (currentY - lastScrollY) * 0.015;
+          lastScrollY = currentY;
+          scrollProgress = currentY / maxScroll;
+        }, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = -(e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          if (!prefersReduced) {
+            scrollVelocity *= 0.92;
+            const expansion = 1 + scrollProgress * 0.55;
+            const posAttr = geometry.attributes.position;
+
+            for (let i = 0; i < count; i++) {
+              const i3 = i * 3;
+              const bx = basePositions[i3];
+              const by = basePositions[i3 + 1];
+              const bz = basePositions[i3 + 2];
+
+              const wave = Math.sin(t * 0.6 + bx * 0.4 + by * 0.4) * 0.18;
+              posAttr.array[i3] = bx * expansion + mouseX * 0.35;
+              posAttr.array[i3 + 1] = by * expansion + wave + mouseY * 0.35;
+              posAttr.array[i3 + 2] = bz + scrollProgress * 5.5 + scrollVelocity;
+            }
+            posAttr.needsUpdate = true;
+
+            points.rotation.y = t * 0.03 + scrollProgress * 0.6 + mouseX * 0.12;
+            points.rotation.x = scrollProgress * 0.25 + mouseY * 0.08;
+            lines.rotation.copy(points.rotation);
+
+            camera.position.z = 14 - scrollProgress * 3.5;
+          }
+
+          renderer.render(scene, camera);
+        };
+        animate();
+      })();
+    </script>
+
+    <!-- GSAP + ScrollTrigger Cinematic Motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !window.gsap || !window.ScrollTrigger) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Cinematic Entrance
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .from('#home .inline-flex', { y: 14, opacity: 0, duration: 0.55 })
+          .from('#home h1', { y: 26, opacity: 0, duration: 0.75 }, '-=0.3')
+          .from('#home p', { y: 18, opacity: 0, duration: 0.65 }, '-=0.4')
+          .from('#home a', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, '-=0.35')
+          .fromTo(
+            '#portrait-wrap',
+            { clipPath: 'inset(12% 0% 12% 0% round 16px)', opacity: 0 },
+            { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 0.9 },
+            '-=0.7'
+          )
+          .fromTo('#portrait-img', { scale: 1.08 }, { scale: 1, duration: 1.0 }, '<');
+
+        // Scroll-linked Pleasant 3D Depth on Hero Portrait & Heading (reverses naturally on scroll up)
+        gsap.to('#home h1', {
+          y: -30,
+          ease: 'none',
+          scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 0.8 },
+        });
+        gsap.fromTo(
+          '#portrait-wrap',
+          { transformPerspective: 1200, rotateY: 0, rotateX: 0, scale: 1, y: 0 },
+          {
+            transformPerspective: 1200,
+            rotateY: -6,
+            rotateX: 4,
+            scale: 0.94,
+            y: 24,
+            ease: 'none',
+            scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 0.8 },
+          }
+        );
+
+        // Pleasant 3D Scroll-Driven Card Depth (scrubbed on scroll down & up)
+        gsap.utils.toArray('.glass-card').forEach((card) => {
+          gsap.fromTo(
+            card,
+            { transformPerspective: 1000, rotateX: 6, y: 24, scale: 0.97 },
+            {
+              transformPerspective: 1000,
+              rotateX: 0,
+              y: 0,
+              scale: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'top 62%',
+                scrub: 0.6,
+              },
+            }
+          );
+        });
+
+        // Navbar hide-on-scroll-down / reveal-on-scroll-up
+        const header = document.querySelector('header');
+        let lastY = window.scrollY;
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          if (header) {
+            header.style.transform = y > 120 && y > lastY ? 'translateY(-100%)' : 'translateY(0)';
+            header.style.transition = 'transform 0.3s ease';
+          }
+          lastY = y;
+        }, { passive: true });
+
+        // Section Heading Reveals
+        gsap.utils.toArray('section:not(#home)').forEach((sec) => {
+          const h2 = sec.querySelector('h2');
+          if (h2) {
+            gsap.from(h2, {
+              y: 20,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: sec, start: 'top 85%', once: true },
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
