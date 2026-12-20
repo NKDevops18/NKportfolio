@@ -1,18 +1,23 @@
+from collections import defaultdict
 from datetime import datetime, timezone
+from email.message import EmailMessage
+import html
 import json
 import os
 from pathlib import Path
 import smtplib
-from email.message import EmailMessage
+import time
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, EmailStr, Field
 
 app = FastAPI(
     title="Nithish Kumar J — Portfolio API",
-    version="1.0.0",
-    description="Backend API for contact form submissions and portfolio metadata.",
+    version="1.1.0",
+    docs_url=None,
+    redoc_url=None,
 )
 
 app.add_middleware(
@@ -24,11 +29,45 @@ app.add_middleware(
         "http://127.0.0.1:8080",
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 MESSAGES_FILE = Path(__file__).parent / "messages.json"
+RATE_LIMIT_WINDOW_SEC = 60
+RATE_LIMIT_MAX_REQUESTS = 5
+_request_log: dict[str, list[float]] = defaultdict(list)
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data:; "
+        "connect-src 'self' http://localhost:8000 https://formspree.io; "
+        "frame-ancestors 'none';"
+    )
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
+
+
+def check_rate_limit(client_ip: str) -> None:
+    now = time.time()
+    recent = [t for t in _request_log[client_ip] if now - t < RATE_LIMIT_WINDOW_SEC]
+    _request_log[client_ip] = recent
+    if len(recent) >= RATE_LIMIT_MAX_REQUESTS:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Please wait a minute before trying again.",
+        )
+    _request_log[client_ip].append(now)
 
 
 class ContactRequest(BaseModel):
@@ -81,19 +120,25 @@ def health_check():
 
 
 @app.post("/api/contact")
-def submit_contact(payload: ContactRequest):
+def submit_contact(payload: ContactRequest, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    check_rate_limit(client_ip)
+
     entry = {
-        "name": payload.name,
+        "name": html.escape(payload.name.strip()),
         "email": payload.email,
-        "subject": payload.subject,
-        "message": payload.message,
+        "subject": html.escape(payload.subject.strip()),
+        "message": html.escape(payload.message.strip()),
         "received_at": datetime.now(timezone.utc).isoformat(),
     }
     try:
         save_message(entry)
         emailed = send_email_if_configured(payload)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Failed to process message: {exc}")
+    except Exception:
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Unable to process message right now."},
+        )
 
     return {
         "status": "received",

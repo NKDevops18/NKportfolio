@@ -166,7 +166,9 @@ export function HeroSection() {
                   ref={portraitImgRef}
                   src={PORTFOLIO_CONFIG.profileImage}
                   alt="Nithish Kumar J — Cloud & DevOps Enthusiast"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top select-none"
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
                   loading="eager"
                 />
               </div>
