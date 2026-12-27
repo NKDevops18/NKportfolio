@@ -12,7 +12,11 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  visible?: boolean;
+}
+
+export function Navbar({ visible = true }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,8 +54,12 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isHidden ? '-translate-y-full' : 'translate-y-0'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+        !visible
+          ? 'opacity-0 pointer-events-none -translate-y-2'
+          : isHidden
+            ? '-translate-y-full opacity-100'
+            : 'translate-y-0 opacity-100'
       } ${
         isScrolled
           ? 'bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#333333] py-3.5 shadow-sm'

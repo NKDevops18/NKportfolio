@@ -1,22 +1,27 @@
-import { LoadingScreen } from './components/LoadingScreen';
+import { useCallback, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
+import { HeroSection, shouldSkipHeroIntro } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 
 export function App() {
+  const [navVisible, setNavVisible] = useState(() => shouldSkipHeroIntro());
+
+  const handleRevealNavbar = useCallback(() => {
+    setNavVisible(true);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0B0B0B] text-[#D9D9D9] overflow-x-hidden">
-      <LoadingScreen />
-      <Navbar />
+      <Navbar visible={navVisible} />
       <main>
-        <HeroSection />
+        <HeroSection onRevealNavbar={handleRevealNavbar} />
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />
