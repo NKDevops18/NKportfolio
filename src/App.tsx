@@ -18,7 +18,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#D9D9D9] overflow-x-hidden">
+    <div className="min-h-screen bg-[#071D16] text-[#D6F7E8] overflow-x-hidden">
       <Navbar visible={navVisible} />
       <main>
         <HeroSection onRevealNavbar={handleRevealNavbar} />

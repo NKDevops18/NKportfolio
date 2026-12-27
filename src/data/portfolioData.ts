@@ -58,6 +58,7 @@ export const PORTFOLIO_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/in/nithishj18',
   githubUrl: 'https://github.com/NKDevops18',
   profileImage: '/profile.jpg', // Easily replaceable in public/profile.jpg
+  profileColorCutout: '/profile-cutout-color.png', // Natural-color transparent cutout for Hero particle formation
   // Set your Formspree form endpoint (e.g. "https://formspree.io/f/your_form_id")
   // Leave empty string "" if not yet configured — the UI will inform the user honestly.
   formspreeEndpoint: '',

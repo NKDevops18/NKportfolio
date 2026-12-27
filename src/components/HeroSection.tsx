@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { PORTFOLIO_CONFIG } from '../data/portfolioData';
+import { ColorParticlePortrait } from './ColorParticlePortrait';
 import { NeuralParticleCanvas } from './NeuralParticleCanvas';
 
 const SESSION_KEY = 'nk_intro_played';
@@ -27,13 +29,13 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
   const [finalReady, setFinalReady] = useState(skipOnMount);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const stageWordRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const glyphRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const bgTitleRef = useRef<HTMLDivElement>(null);
   const metaBlockRef = useRef<HTMLDivElement>(null);
+  const portraitProgressRef = useRef<number>(skipOnMount ? 1 : 0);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   const markIntroPlayed = useCallback(() => {
@@ -49,6 +51,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
       timelineRef.current.kill();
       timelineRef.current = null;
     }
+    portraitProgressRef.current = 1;
     markIntroPlayed();
     onRevealNavbar();
     setIntroActive(false);
@@ -64,6 +67,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
 
   useEffect(() => {
     if (skipOnMount) {
+      portraitProgressRef.current = 1;
       onRevealNavbar();
       return;
     }
@@ -73,19 +77,18 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
     const stageWord = stageWordRef.current;
     const bgTitle = bgTitleRef.current;
     const metaBlock = metaBlockRef.current;
-    const glow = glowRef.current;
 
     if (!section || !dot || !stageWord || !bgTitle || !metaBlock) return;
 
     const chars = SOURCE_WORD.split('');
     const targetChars = TARGET_WORD.split('');
+    const progressProxy = { value: 0 };
 
     const ctx = gsap.context(() => {
-      gsap.set(bgTitle, { opacity: 0, scale: 0.72 });
+      gsap.set(bgTitle, { opacity: 0, scale: 0.78 });
       gsap.set(metaBlock, { opacity: 0, y: 22 });
       gsap.set(dot, { opacity: 1, scale: 1, y: '-48vh', x: 0 });
       gsap.set(stageWord, { opacity: 1, x: 0, y: 0, scale: 1 });
-      if (glow) gsap.set(glow, { opacity: 0.45, scale: 0.8 });
 
       chars.forEach((ch, i) => {
         const slot = slotRefs.current[i];
@@ -107,6 +110,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
 
       const tl = gsap.timeline({
         onComplete: () => {
+          portraitProgressRef.current = 1;
           markIntroPlayed();
           onRevealNavbar();
           setIntroActive(false);
@@ -117,19 +121,12 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
       });
       timelineRef.current = tl;
 
-      // STAGE 1 (0.0s - 1.0s): Glowing white dot drops from top and bounces to centre
+      // STAGE 1 (0.0s - 1.0s): Glowing emerald-mint dot drops from top & bounces to centre
       tl.to(dot, {
         y: 0,
         duration: 1.0,
         ease: 'bounce.out',
       });
-      if (glow) {
-        tl.to(
-          glow,
-          { opacity: 0.9, scale: 1.05, duration: 0.9, ease: 'power2.out' },
-          0.15
-        );
-      }
 
       // STAGE 2 (1.0s - 2.95s): Cinzel letters fly out, tumble in 3D, settle as "NITHISH KUMAR"
       tl.to(
@@ -217,13 +214,13 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         }
       });
 
-      // STAGE 4 (5.05s - 6.2s): Glide & expand "PORTFOLIO" slightly below center (58% height)
+      // STAGE 4 (5.05s - 6.15s): Reveal giant PORTFOLIO title BEHIND portrait & fade in navbar + bottom-left copy
       tl.to(
         stageWord,
         {
-          duration: 0.9,
+          duration: 0.85,
           ease: 'power3.inOut',
-          scale: 2.05,
+          scale: 2.0,
           y: () => {
             const wordRect = stageWord.getBoundingClientRect();
             const bgRect = bgTitle.getBoundingClientRect();
@@ -245,10 +242,8 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         5.2
       );
 
-      // Reveal navbar
       tl.call(() => onRevealNavbar(), [], 5.3);
 
-      // Reveal centred Name, Role & Contact button below PORTFOLIO
       tl.to(
         metaBlock,
         {
@@ -257,21 +252,22 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
           duration: 0.8,
           ease: 'power3.out',
         },
-        5.65
+        5.7
       );
 
-      if (glow) {
-        tl.to(
-          glow,
-          {
-            opacity: 0.55,
-            scale: 1,
-            duration: 1.6,
-            ease: 'power2.out',
+      // STAGE 5 (5.3s - 11.3s): Slow 6-second smooth ease-in-out particle formation -> sharp natural-color photo
+      tl.to(
+        progressProxy,
+        {
+          value: 1,
+          duration: 6.0,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            portraitProgressRef.current = progressProxy.value;
           },
-          5.5
-        );
-      }
+        },
+        5.3
+      );
     }, section);
 
     return () => {
@@ -286,20 +282,19 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#050507] flex flex-col justify-end"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#071D16] flex flex-col justify-end"
     >
-      {/* LAYER 0: Soft centred radial spotlight glow */}
+      {/* LAYER 0: Soft Midnight Emerald edge glows on LEFT and RIGHT */}
       <div
-        ref={glowRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 56%, rgba(255,255,255,0.09) 0%, rgba(217,217,217,0.03) 34%, rgba(5,5,7,0) 70%)',
+            'radial-gradient(ellipse 38% 58% at 0% 42%, rgba(94, 190, 151, 0.24) 0%, rgba(46, 125, 91, 0.08) 48%, rgba(7, 29, 22, 0) 76%), radial-gradient(ellipse 38% 58% at 100% 42%, rgba(94, 190, 151, 0.24) 0%, rgba(46, 125, 91, 0.08) 48%, rgba(7, 29, 22, 0) 76%), radial-gradient(circle at 50% 40%, rgba(14, 59, 46, 0.55) 0%, rgba(7, 29, 22, 0) 68%)',
         }}
       />
 
-      {/* LAYER 1: 3D Left-to-Viewer Neural Network Particle Background (behind all text) */}
+      {/* LAYER 1: Emerald 3D background dots ONLY (no connecting lines) */}
       <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
         <NeuralParticleCanvas />
       </div>
@@ -309,7 +304,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         <button
           type="button"
           onClick={handleSkipIntro}
-          className="fixed bottom-6 right-6 z-[60] px-4 py-2 rounded-full border border-[#333333] bg-[#0B0B0B]/80 backdrop-blur-md text-xs font-body tracking-[0.12em] uppercase text-[#D9D9D9] hover:text-[#FFFFFF] hover:border-[#6B6B6B] transition-colors cursor-pointer"
+          className="fixed bottom-6 right-6 z-[60] px-4 py-2 rounded-full border border-[#174D38] bg-[#071D16]/85 backdrop-blur-md text-xs font-body tracking-[0.12em] uppercase text-[#D6F7E8] hover:bg-[#2E7D5B] hover:border-[#5EBE97] transition-colors cursor-pointer"
           aria-label="Skip intro animation"
         >
           Skip intro
@@ -324,7 +319,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         >
           <div
             ref={dotRef}
-            className="hero-dot-glow opacity-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#FFFFFF]"
+            className="hero-dot-glow opacity-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#D6F7E8]"
           />
 
           <div
@@ -366,53 +361,63 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         </div>
       )}
 
-      {/* LAYER 2 (z-10): Giant centred PORTFOLIO title (centre ~56-58% of hero height) */}
+      {/* LAYER 2 (z-10): Giant PORTFOLIO title BEHIND centred photo */}
       <div
         ref={bgTitleRef}
-        className="pointer-events-none absolute inset-x-0 top-[57%] -translate-y-1/2 z-10 flex justify-center overflow-hidden select-none px-[2.5vw]"
+        className="pointer-events-none absolute inset-x-0 top-[18%] sm:top-[16%] md:top-[14%] lg:top-[13%] z-10 flex justify-center overflow-hidden select-none px-[2.5vw]"
         style={{ opacity: finalReady ? 1 : 0 }}
       >
         <h1
           className="portfolio-bg-text uppercase whitespace-nowrap text-center w-full"
           style={{
-            fontSize: 'clamp(4.1rem, 21.5vw, 25rem)',
+            fontSize: 'clamp(4.2rem, 23vw, 29rem)',
           }}
         >
           {TARGET_WORD}
         </h1>
       </div>
 
-      {/* LAYER 3 (z-20): Horizontally centred Name, Role & Contact button cleanly below PORTFOLIO */}
-      <div className="relative z-20 w-full max-w-4xl mx-auto px-6 pb-8 sm:pb-10 lg:pb-12 pt-4 flex flex-col items-center text-center">
+      {/* LAYER 3 (z-20): Centred natural-colour transparent cutout photo IN FRONT of PORTFOLIO, ~80vh, bottom-anchored */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center items-end">
+        <div className="w-[92vw] sm:w-[78vw] md:w-[72vw] max-w-[780px] h-[60svh] sm:h-[70svh] md:h-[80vh]">
+          <ColorParticlePortrait
+            imageSrc={PORTFOLIO_CONFIG.profileColorCutout}
+            progressRef={portraitProgressRef}
+          />
+        </div>
+      </div>
+
+      {/* Subtle bottom gradient scrim so bottom-left copy reads sharply & portrait fades softly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[25]"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(7, 29, 22, 0) 0%, rgba(7, 29, 22, 0.72) 55%, rgba(14, 59, 46, 0.96) 100%)',
+        }}
+      />
+
+      {/* LAYER 4 (z-30): Bottom-left Name, Role & Contact button (always clear of face) */}
+      <div className="relative z-30 w-full max-w-[1600px] mx-auto px-6 lg:px-12 pb-8 sm:pb-10 lg:pb-12">
         <div
           ref={metaBlockRef}
-          className="flex flex-col items-center"
+          className="max-w-xs sm:max-w-sm"
           style={{ opacity: finalReady ? 1 : 0 }}
         >
-          <p className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.08em] text-[#FFFFFF] uppercase leading-tight">
+          <p className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.06em] text-[#D6F7E8] uppercase leading-tight drop-shadow-sm">
             Nithish Kumar J
           </p>
-          <p className="font-body text-xs sm:text-sm lg:text-base text-[#D9D9D9] font-normal tracking-[0.04em] mt-1.5">
+          <p className="font-body text-xs sm:text-sm lg:text-base text-[#5EBE97] font-medium tracking-[0.02em] mt-1">
             Cloud &amp; DevOps Engineer
           </p>
           <a
             href="#contact"
-            className="mt-4 inline-flex items-center justify-center px-7 py-2 rounded-full bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] font-body text-sm font-semibold hover:bg-[#D9D9D9] hover:border-[#D9D9D9] transition-colors shadow-sm"
+            className="mt-4 inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]/50 font-body text-sm font-semibold hover:bg-[#5EBE97] hover:text-[#071D16] hover:border-[#5EBE97] transition-colors shadow-sm"
           >
             Contact
           </a>
         </div>
       </div>
-
-      {/* Subtle seamless bottom fade into About section (#1A1A1A) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-[5]"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(5,5,7,0) 0%, rgba(5,5,7,0.55) 58%, rgba(26,26,26,0.94) 100%)',
-        }}
-      />
     </section>
   );
 }

@@ -70,19 +70,19 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-[#1A1A1A] text-[#D9D9D9]">
+    <section id="contact" className="py-24 lg:py-32 bg-[#0E3B2E] text-[#D6F7E8]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <RevealOnScroll>
           <div className="flex items-center gap-3 mb-4">
-            <span className="h-[1px] w-8 bg-[#6B6B6B]" />
-            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9] font-medium">
+            <span className="h-[1px] w-8 bg-[#5EBE97]" />
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#5EBE97] font-medium">
               Contact
             </span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#D6F7E8] mb-6">
             Have an Idea? Let&apos;s Build Something.
           </h2>
-          <p className="text-base sm:text-lg text-[#D9D9D9]/75 max-w-2xl leading-relaxed mb-14">
+          <p className="text-base sm:text-lg text-[#D6F7E8]/80 max-w-2xl leading-relaxed mb-14">
             I&apos;m always interested in connecting with professionals, exploring new
             opportunities, collaborating on technical projects, and learning from the
             technology community.
@@ -91,64 +91,64 @@ export function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <RevealOnScroll className="lg:col-span-5 grid grid-cols-2 gap-4 content-start">
-            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+            <div className="glass-card bg-[#071D16] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#5EBE97]/60 transition-colors">
               <a
                 href={`mailto:${PORTFOLIO_CONFIG.email}`}
                 aria-label="Send email"
                 title="Email"
-                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+                className="w-14 h-14 rounded-xl bg-[#0E3B2E] border border-[#174D38] flex items-center justify-center text-[#5EBE97] hover:bg-[#2E7D5B] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all duration-200"
               >
                 <Mail className="w-6 h-6" />
               </a>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D6F7E8]">
                 Email
               </p>
             </div>
 
-            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+            <div className="glass-card bg-[#071D16] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#5EBE97]/60 transition-colors">
               <a
                 href={`https://wa.me/${PORTFOLIO_CONFIG.phone.replace(/\D+/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
                 title="WhatsApp"
-                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+                className="w-14 h-14 rounded-xl bg-[#0E3B2E] border border-[#174D38] flex items-center justify-center text-[#5EBE97] hover:bg-[#2E7D5B] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all duration-200"
               >
                 <WhatsAppIcon className="w-6 h-6" />
               </a>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D6F7E8]">
                 WhatsApp
               </p>
             </div>
 
-            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+            <div className="glass-card bg-[#071D16] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#5EBE97]/60 transition-colors">
               <a
                 href={PORTFOLIO_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Connect on LinkedIn"
                 title="LinkedIn"
-                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+                className="w-14 h-14 rounded-xl bg-[#0E3B2E] border border-[#174D38] flex items-center justify-center text-[#5EBE97] hover:bg-[#2E7D5B] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all duration-200"
               >
                 <Linkedin className="w-6 h-6" />
               </a>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D6F7E8]">
                 LinkedIn
               </p>
             </div>
 
-            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+            <div className="glass-card bg-[#071D16] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#5EBE97]/60 transition-colors">
               <a
                 href={PORTFOLIO_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Explore GitHub repositories"
                 title="GitHub"
-                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+                className="w-14 h-14 rounded-xl bg-[#0E3B2E] border border-[#174D38] flex items-center justify-center text-[#5EBE97] hover:bg-[#2E7D5B] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all duration-200"
               >
                 <Github className="w-6 h-6" />
               </a>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D6F7E8]">
                 GitHub
               </p>
             </div>
@@ -157,13 +157,13 @@ export function ContactSection() {
           <RevealOnScroll className="lg:col-span-7" delayMs={100}>
             <form
               onSubmit={handleSubmit}
-              className="glass-card bg-[#0B0B0B] p-7 sm:p-9 rounded-2xl space-y-5 shadow-sm"
+              className="glass-card bg-[#071D16] p-7 sm:p-9 rounded-2xl space-y-5 shadow-sm"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#D9D9D9]/75 mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[#D6F7E8]/80 mb-2"
                   >
                     Name
                   </label>
@@ -174,13 +174,13 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-[#FFFFFF] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#FFFFFF] transition-colors text-sm"
+                    className="w-full px-4 py-3 rounded-lg bg-[#0E3B2E] border border-[#174D38] text-[#D6F7E8] placeholder:text-[#D6F7E8]/45 focus:outline-none focus:border-[#5EBE97] transition-colors text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#D9D9D9]/75 mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[#D6F7E8]/80 mb-2"
                   >
                     Email
                   </label>
@@ -191,7 +191,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-[#FFFFFF] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#FFFFFF] transition-colors text-sm"
+                    className="w-full px-4 py-3 rounded-lg bg-[#0E3B2E] border border-[#174D38] text-[#D6F7E8] placeholder:text-[#D6F7E8]/45 focus:outline-none focus:border-[#5EBE97] transition-colors text-sm"
                   />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block font-mono text-xs uppercase tracking-wider text-[#D9D9D9]/75 mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#D6F7E8]/80 mb-2"
                 >
                   Subject
                 </label>
@@ -210,14 +210,14 @@ export function ContactSection() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Collaboration, internship, or inquiry"
-                  className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-[#FFFFFF] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#FFFFFF] transition-colors text-sm"
+                  className="w-full px-4 py-3 rounded-lg bg-[#0E3B2E] border border-[#174D38] text-[#D6F7E8] placeholder:text-[#D6F7E8]/45 focus:outline-none focus:border-[#5EBE97] transition-colors text-sm"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs uppercase tracking-wider text-[#D9D9D9]/75 mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#D6F7E8]/80 mb-2"
                 >
                   Message
                 </label>
@@ -228,26 +228,26 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your message here..."
-                  className="w-full px-4 py-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-[#FFFFFF] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#FFFFFF] transition-colors text-sm resize-y"
+                  className="w-full px-4 py-3 rounded-lg bg-[#0E3B2E] border border-[#174D38] text-[#D6F7E8] placeholder:text-[#D6F7E8]/45 focus:outline-none focus:border-[#5EBE97] transition-colors text-sm resize-y"
                 />
               </div>
 
               {status === 'unconfigured' && (
-                <div className="flex items-start gap-3 p-4 rounded-lg bg-[#1A1A1A] border border-[#6B6B6B] text-sm text-[#D9D9D9]">
-                  <AlertCircle className="w-5 h-5 text-[#FFFFFF] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-4 rounded-lg bg-[#0E3B2E] border border-[#5EBE97]/50 text-sm text-[#D6F7E8]">
+                  <AlertCircle className="w-5 h-5 text-[#5EBE97] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#FFFFFF]">
+                    <p className="font-medium text-[#D6F7E8]">
                       Form backend not configured yet
                     </p>
-                    <p className="text-[#D9D9D9]/75 mt-1">
+                    <p className="text-[#D6F7E8]/75 mt-1">
                       Add your Formspree endpoint in{' '}
-                      <code className="font-mono text-xs text-[#FFFFFF]">
+                      <code className="font-mono text-xs text-[#5EBE97]">
                         src/data/portfolioData.ts
                       </code>{' '}
                       to enable direct submissions, or reach out via{' '}
                       <a
                         href={`mailto:${PORTFOLIO_CONFIG.email}`}
-                        className="text-[#FFFFFF] underline decoration-[#6B6B6B]"
+                        className="text-[#5EBE97] underline decoration-[#5EBE97]/60"
                       >
                         email
                       </a>
@@ -258,15 +258,15 @@ export function ContactSection() {
               )}
 
               {status === 'success' && (
-                <div className="flex items-center gap-3 p-4 rounded-lg bg-[#FFFFFF] text-sm text-[#0B0B0B]">
-                  <CheckCircle2 className="w-5 h-5 text-[#0B0B0B] shrink-0" />
+                <div className="flex items-center gap-3 p-4 rounded-lg bg-[#2E7D5B] text-sm text-[#D6F7E8]">
+                  <CheckCircle2 className="w-5 h-5 text-[#D6F7E8] shrink-0" />
                   <span>Thank you! Your message has been sent successfully.</span>
                 </div>
               )}
 
               {status === 'error' && (
-                <div className="flex items-center gap-3 p-4 rounded-lg bg-[#1A1A1A] border border-[#6B6B6B] text-sm text-[#FFFFFF]">
-                  <AlertCircle className="w-5 h-5 text-[#D9D9D9] shrink-0" />
+                <div className="flex items-center gap-3 p-4 rounded-lg bg-[#0E3B2E] border border-[#5EBE97]/60 text-sm text-[#D6F7E8]">
+                  <AlertCircle className="w-5 h-5 text-[#5EBE97] shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -274,7 +274,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] font-semibold text-sm hover:bg-[#D9D9D9] hover:border-[#D9D9D9] disabled:opacity-60 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]/40 font-semibold text-sm hover:bg-[#5EBE97] hover:text-[#071D16] hover:border-[#5EBE97] disabled:opacity-60 transition-all duration-200 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>

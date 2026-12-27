@@ -7,13 +7,13 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0B0B0B] border-t border-[#333333] text-[#FFFFFF] py-12">
+    <footer className="bg-[#071D16] border-t border-[#174D38] text-[#D6F7E8] py-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
-          <p className="font-heading text-base font-semibold tracking-[0.16em] uppercase text-[#FFFFFF]">
+          <p className="font-heading text-base font-semibold tracking-[0.16em] uppercase text-[#D6F7E8]">
             NITHISH KUMAR J.
           </p>
-          <p className="font-mono text-xs text-[#6B6B6B] mt-1">
+          <p className="font-mono text-xs text-[#5EBE97] mt-1">
             &ldquo;{PORTFOLIO_CONFIG.tagline}&rdquo;
           </p>
         </div>
@@ -24,7 +24,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2 rounded-md border border-[#333333] text-[#D9D9D9] hover:text-[#FFFFFF] hover:border-[#6B6B6B] hover:bg-[#1A1A1A] transition-colors"
+            className="p-2 rounded-md border border-[#174D38] text-[#5EBE97] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:bg-[#0E3B2E] transition-colors"
           >
             <Linkedin className="w-4 h-4" />
           </a>
@@ -33,28 +33,28 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2 rounded-md border border-[#333333] text-[#D9D9D9] hover:text-[#FFFFFF] hover:border-[#6B6B6B] hover:bg-[#1A1A1A] transition-colors"
+            className="p-2 rounded-md border border-[#174D38] text-[#5EBE97] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:bg-[#0E3B2E] transition-colors"
           >
             <Github className="w-4 h-4" />
           </a>
           <a
             href={`mailto:${PORTFOLIO_CONFIG.email}`}
             aria-label="Email"
-            className="p-2 rounded-md border border-[#333333] text-[#D9D9D9] hover:text-[#FFFFFF] hover:border-[#6B6B6B] hover:bg-[#1A1A1A] transition-colors"
+            className="p-2 rounded-md border border-[#174D38] text-[#5EBE97] hover:text-[#D6F7E8] hover:border-[#5EBE97] hover:bg-[#0E3B2E] transition-colors"
           >
             <Mail className="w-4 h-4" />
           </a>
         </div>
 
         <div className="flex items-center gap-4">
-          <p className="text-xs text-[#6B6B6B]">
+          <p className="text-xs text-[#D6F7E8]/65">
             &copy; 2026 Nithish Kumar J. All Rights Reserved.
           </p>
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="p-2.5 rounded-md border border-[#6B6B6B] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] transition-colors cursor-pointer"
+            className="p-2.5 rounded-md border border-[#2E7D5B] bg-[#0E3B2E] text-[#5EBE97] hover:bg-[#2E7D5B] hover:text-[#D6F7E8] hover:border-[#5EBE97] transition-colors cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

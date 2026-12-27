@@ -62,7 +62,7 @@ export function Navbar({ visible = true }: NavbarProps) {
             : 'translate-y-0 opacity-100'
       } ${
         isScrolled
-          ? 'bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#333333] py-3.5 shadow-sm'
+          ? 'bg-[#071D16]/90 backdrop-blur-md border-b border-[#174D38] py-3.5 shadow-sm'
           : 'bg-transparent py-5'
       }`}
     >
@@ -72,10 +72,10 @@ export function Navbar({ visible = true }: NavbarProps) {
           className="flex items-center gap-3 group focus:outline-none"
           aria-label="Nithish Kumar J Home"
         >
-          <span className="w-9 h-9 rounded-md border border-[#6B6B6B] bg-[#1A1A1A] flex items-center justify-center font-mono text-sm font-medium text-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#0B0B0B] group-hover:border-[#FFFFFF] transition-colors">
+          <span className="w-9 h-9 rounded-md border border-[#5EBE97]/60 bg-[#0E3B2E] flex items-center justify-center font-mono text-sm font-medium text-[#D6F7E8] group-hover:bg-[#2E7D5B] group-hover:border-[#5EBE97] transition-colors">
             {PORTFOLIO_CONFIG.monogram}
           </span>
-          <span className="font-heading text-sm sm:text-base font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase">
+          <span className="font-heading text-sm sm:text-base font-semibold tracking-[0.14em] text-[#D6F7E8] uppercase">
             NITHISH KUMAR J.
           </span>
         </a>
@@ -89,13 +89,13 @@ export function Navbar({ visible = true }: NavbarProps) {
                 href={link.href}
                 className={`relative text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#FFFFFF] font-semibold'
-                    : 'text-[#D9D9D9]/75 hover:text-[#FFFFFF]'
+                    ? 'text-[#5EBE97] font-semibold'
+                    : 'text-[#D6F7E8]/80 hover:text-[#5EBE97]'
                 }`}
               >
                 {link.label}
                 <span
-                  className={`absolute -bottom-1.5 left-0 h-[1.5px] bg-[#FFFFFF] transition-all duration-300 ${
+                  className={`absolute -bottom-1.5 left-0 h-[1.5px] bg-[#5EBE97] transition-all duration-300 ${
                     isActive ? 'w-full' : 'w-0'
                   }`}
                 />
@@ -104,7 +104,7 @@ export function Navbar({ visible = true }: NavbarProps) {
           })}
           <a
             href="#contact"
-            className="ml-2 px-5 py-2.5 rounded-md bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] text-sm font-medium hover:bg-[#D9D9D9] hover:border-[#D9D9D9] transition-all duration-200"
+            className="ml-2 px-5 py-2.5 rounded-md bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]/40 text-sm font-medium hover:bg-[#5EBE97] hover:text-[#071D16] hover:border-[#5EBE97] transition-all duration-200"
           >
             Let&apos;s Connect
           </a>
@@ -113,7 +113,7 @@ export function Navbar({ visible = true }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden p-2 rounded-md border border-[#333333] text-[#FFFFFF] hover:border-[#6B6B6B] hover:bg-[#1A1A1A] transition-colors"
+          className="lg:hidden p-2 rounded-md border border-[#174D38] text-[#D6F7E8] hover:border-[#5EBE97] hover:bg-[#0E3B2E] transition-colors"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -122,7 +122,7 @@ export function Navbar({ visible = true }: NavbarProps) {
       </div>
 
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 bg-[#0B0B0B]/95 backdrop-blur-lg border-b border-[#333333] ${
+        className={`lg:hidden overflow-hidden transition-all duration-300 bg-[#071D16]/95 backdrop-blur-lg border-b border-[#174D38] ${
           mobileOpen ? 'max-h-[460px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -135,7 +135,7 @@ export function Navbar({ visible = true }: NavbarProps) {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={`text-base font-medium py-1 transition-colors ${
-                  isActive ? 'text-[#FFFFFF] font-semibold' : 'text-[#D9D9D9]/75 hover:text-[#FFFFFF]'
+                  isActive ? 'text-[#5EBE97] font-semibold' : 'text-[#D6F7E8]/80 hover:text-[#5EBE97]'
                 }`}
               >
                 {link.label}
@@ -145,7 +145,7 @@ export function Navbar({ visible = true }: NavbarProps) {
           <a
             href="#contact"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 inline-flex justify-center px-5 py-3 rounded-md bg-[#FFFFFF] text-[#0B0B0B] text-sm font-semibold hover:bg-[#D9D9D9] transition-colors"
+            className="mt-2 inline-flex justify-center px-5 py-3 rounded-md bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]/40 text-sm font-semibold hover:bg-[#5EBE97] hover:text-[#071D16] transition-colors"
           >
             Let&apos;s Connect
           </a>
