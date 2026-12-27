@@ -42,30 +42,29 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  * fade cleanly into the near-black hero background.
  */
 function portraitSilhouetteMask(nx: number, ny: number): number {
-  // Head & hair oval (slightly right of center to match portrait framing)
-  const hx = (nx - 0.54) / 0.255;
-  const hy = (ny - 0.295) / 0.285;
+  // Head & hair oval (tight enough to drop side walls cleanly)
+  const hx = (nx - 0.545) / 0.235;
+  const hy = (ny - 0.295) / 0.275;
   const headDist = Math.sqrt(hx * hx + hy * hy);
-  const headMask = 1 - smoothstep(0.78, 1.05, headDist);
+  const headMask = 1 - smoothstep(0.82, 1.04, headDist);
 
   // Shoulders & blazer body (lower half widening cleanly toward edges)
   const bx = (nx - 0.5) / 0.54;
-  const by = (ny - 0.9) / 0.42;
+  const by = (ny - 0.92) / 0.45;
   const bodyDist = Math.sqrt(bx * bx + by * by);
-  const bodyMask = (1 - smoothstep(0.76, 1.04, bodyDist)) * smoothstep(0.45, 0.56, ny);
+  const bodyMask = (1 - smoothstep(0.8, 1.02, bodyDist)) * smoothstep(0.45, 0.56, ny);
 
-  // Slight fade along very top/left/right outer borders for seamless blend
   const edgeFade =
-    smoothstep(0.0, 0.06, nx) *
-    smoothstep(0.0, 0.06, 1 - nx) *
-    smoothstep(0.01, 0.07, ny) *
-    smoothstep(0.0, 0.08, 1 - ny);
+    smoothstep(0.0, 0.04, nx) *
+    smoothstep(0.0, 0.04, 1 - nx) *
+    smoothstep(0.02, 0.07, ny) *
+    smoothstep(0.0, 0.06, 1 - ny);
 
   return Math.min(1, Math.max(headMask, bodyMask)) * edgeFade;
 }
 
 function buildParticlesFromImage(img: HTMLImageElement, isMobile: boolean): Particle[] {
-  const sampleW = isMobile ? 120 : 185;
+  const sampleW = isMobile ? 132 : 200;
   const aspect = img.naturalHeight / Math.max(1, img.naturalWidth);
   const sampleH = Math.round(sampleW * aspect);
 
@@ -87,11 +86,10 @@ function buildParticlesFromImage(img: HTMLImageElement, isMobile: boolean): Part
   const hasTransparency = transparentCount / (totalPixels / 4) > 0.05;
 
   const particles: Particle[] = [];
-  const stride = isMobile ? 2 : 2;
-  const maxParticles = isMobile ? 2100 : 5600;
+  const maxParticles = isMobile ? 3600 : 9000;
 
-  for (let y = 0; y < sampleH; y += stride) {
-    for (let x = 0; x < sampleW; x += stride) {
+  for (let y = 0; y < sampleH; y++) {
+    for (let x = 0; x < sampleW; x++) {
       const idx = (y * sampleW + x) * 4;
       const r = data[idx];
       const g = data[idx + 1];
@@ -110,44 +108,73 @@ function buildParticlesFromImage(img: HTMLImageElement, isMobile: boolean): Part
         if (mask < 0.08) continue;
       }
 
-      // Grayscale luminance (0..1)
+      // Grayscale luminance (0..1) and saturation (0..1)
       let lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const rN = r / 255;
+      const gN = g / 255;
+      const bN = b / 255;
+      const sat = Math.max(rN, gN, bN) - Math.min(rN, gN, bN);
 
-      // Local contrast / edge boost so hair curls, eyes, lips, collar & watch pop cleanly
-      let edgeBoost = 0;
-      if (x > 1 && x < sampleW - 2 && y > 1 && y < sampleH - 2) {
-        const rightIdx = (y * sampleW + (x + 1)) * 4;
-        const downIdx = ((y + 1) * sampleW + x) * 4;
-        const lumR = (0.299 * data[rightIdx] + 0.587 * data[rightIdx + 1] + 0.114 * data[rightIdx + 2]) / 255;
-        const lumD = (0.299 * data[downIdx] + 0.587 * data[downIdx + 1] + 0.114 * data[downIdx + 2]) / 255;
-        edgeBoost = Math.min(1, (Math.abs(lum - lumR) + Math.abs(lum - lumD)) * 2.8);
+      // Remove flat neutral studio walls left/right of head while preserving ears & hair
+      if (!hasTransparency && ny < 0.55 && (nx < 0.365 || nx > 0.725)) {
+        if (sat < 0.1 && lum > 0.11) continue;
       }
 
-      // Suppress flat bright studio background pixels near head silhouette boundary
-      if (!hasTransparency && ny < 0.56) {
-        const isWallRegion = nx < 0.34 || nx > 0.77 || ny < 0.08;
-        if (isWallRegion && edgeBoost < 0.18) continue;
+      // Central difference edge strength for hair curls & collar/blazer definition
+      const xL = Math.max(0, x - 1);
+      const xR = Math.min(sampleW - 1, x + 1);
+      const yU = Math.max(0, y - 1);
+      const yD = Math.min(sampleH - 1, y + 1);
+      const iL = (y * sampleW + xL) * 4;
+      const iR = (y * sampleW + xR) * 4;
+      const iU = (yU * sampleW + x) * 4;
+      const iD = (yD * sampleW + x) * 4;
+      const gx =
+        (0.299 * (data[iR] - data[iL]) +
+          0.587 * (data[iR + 1] - data[iL + 1]) +
+          0.114 * (data[iR + 2] - data[iL + 2])) /
+        255;
+      const gy =
+        (0.299 * (data[iD] - data[iU]) +
+          0.587 * (data[iD + 1] - data[iU + 1]) +
+          0.114 * (data[iD + 2] - data[iU + 2])) /
+        255;
+      const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) * 3.8);
+
+      // True portrait tone curve: keeps eyes, brows, nostrils & lips crisp dark negative space
+      let tone = Math.max(0, Math.min(1, (lum - 0.07) / 0.88));
+      tone = Math.pow(tone, 0.88);
+
+      // Subtle rim/texture inside dark hair crown so full hair silhouette reads cleanly
+      if (!hasTransparency) {
+        const chx = (nx - 0.545) / 0.215;
+        const chy = (ny - 0.19) / 0.14;
+        const inHairCrown = 1 - smoothstep(0.75, 1.05, Math.sqrt(chx * chx + chy * chy));
+        if (inHairCrown > 0.2 && lum < 0.14) {
+          tone = Math.max(tone, 0.12 * inHairCrown + edge * 0.42);
+        }
+
+        // Subtle stippled blazer silhouette so shoulders frame the portrait
+        if (ny > 0.55 && lum < 0.2 && sat > 0.05) {
+          tone = Math.max(tone, 0.14 + edge * 0.26);
+        }
       }
 
-      // Gentle S-curve for rich cinematic B&W monochrome portrait tone
-      lum = Math.max(0, Math.min(1, (lum - 0.06) * 1.18));
-      const visualWeight = Math.min(1, lum * 0.88 + edgeBoost * 0.42);
-
-      // Stochastic stippling density (brighter face/shirt/highlights get denser dots)
+      // Stochastic stippling density strictly follows portrait tone
       const rand = hash2d(x, y);
-      const keepProb = (0.14 + visualWeight * 0.78) * mask;
+      const keepProb = Math.min(0.95, (0.03 + tone * 0.86) * mask);
       if (rand > keepProb) continue;
 
-      const jitterX = (hash2d(x + 13, y + 7) - 0.5) * (stride / sampleW) * 0.9;
-      const jitterY = (hash2d(x + 29, y + 3) - 0.5) * (stride / sampleH) * 0.9;
+      const jitterX = (hash2d(x + 13, y + 7) - 0.5) * (1.8 / 540);
+      const jitterY = (hash2d(x + 29, y + 3) - 0.5) * (1.8 / 540);
 
       const angle = hash2d(x * 1.7, y * 2.3) * Math.PI * 2;
       const radius = 0.55 + hash2d(x + 41, y + 19) * 1.35;
       const zDepth = 0.6 + hash2d(x + 59, y + 31) * 0.9;
 
-      const shade = Math.round(145 + Math.min(1, lum * 0.95 + edgeBoost * 0.35) * 110);
-      const alpha = Math.min(0.98, (0.28 + visualWeight * 0.72) * mask);
-      const size = (isMobile ? 0.85 : 0.78) + visualWeight * (isMobile ? 1.05 : 1.15);
+      const shade = Math.round(Math.min(255, Math.max(120, 115 + tone * 140)));
+      const alpha = Math.min(0.98, (0.35 + tone * 0.65) * mask);
+      const size = (isMobile ? 0.95 : 1.0) + (tone > 0.55 ? 0.6 : 0.25);
 
       particles.push({
         tx: nx + jitterX,

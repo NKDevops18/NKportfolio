@@ -392,7 +392,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
       {/* Particle Portrait Layer:
           - Mobile (< 768px): top, aligned right
           - Desktop (>= 768px): bottom-right, width ~40% of screen */}
-      <div className="relative md:absolute md:right-2 lg:right-8 md:bottom-0 z-10 w-[80vw] max-w-[340px] h-[44svh] ml-auto mr-0 mt-2 md:mt-0 md:w-[40vw] md:max-w-[590px] md:min-w-[320px] md:h-[84vh]">
+      <div className="relative md:absolute md:right-2 lg:right-8 md:bottom-0 z-10 w-[82vw] max-w-[350px] h-[46svh] ml-auto mr-0 mt-2 md:mt-0 md:w-[41vw] md:max-w-[620px] md:min-w-[340px] md:h-[88vh]">
         <ParticlePortraitCanvas
           imageSrc={PORTFOLIO_CONFIG.profileImage}
           progressRef={particleProgressRef}
@@ -446,7 +446,7 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
                 href={PORTFOLIO_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-[#6B6B6B] hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
                 <span>LinkedIn</span>
@@ -455,14 +455,14 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
                 href={PORTFOLIO_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-[#6B6B6B] hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub</span>
               </a>
               <a
                 href={`mailto:${PORTFOLIO_CONFIG.email}`}
-                className="inline-flex items-center gap-1.5 text-sm text-[#6B6B6B] hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 <span>Email</span>
