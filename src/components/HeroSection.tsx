@@ -387,13 +387,13 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Subtle bottom gradient scrim so bottom-left copy reads sharply & portrait fades softly */}
+      {/* Subtle bottom gradient scrim so bottom-left copy reads sharply (taller on mobile over shirt) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[25]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 md:h-32 z-[25]"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(7, 29, 22, 0) 0%, rgba(7, 29, 22, 0.72) 55%, rgba(14, 59, 46, 0.96) 100%)',
+            'linear-gradient(to bottom, rgba(7, 29, 22, 0) 0%, rgba(7, 29, 22, 0.82) 52%, rgba(14, 59, 46, 0.98) 100%)',
         }}
       />
 
