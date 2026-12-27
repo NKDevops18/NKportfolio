@@ -1,7 +1,25 @@
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolioData';
 import { RevealOnScroll } from './RevealOnScroll';
+
+function WhatsAppIcon({ className = 'w-6 h-6' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.2c.2-.3.5-.3.7-.3h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.4c-.1.1-.2.3-.1.5.4.7 1 1.3 1.7 1.7.2.1.4 0 .5-.1l.4-.4c.1-.1.3-.2.5-.1l1.4.6c.3.1.3.3.3.4v.4c0 .2 0 .5-.3.7-.4.3-1 .4-1.5.3-.9-.2-2-.8-2.9-1.7s-1.5-2-1.7-2.9c-.1-.5 0-1.1.3-1.5z" />
+    </svg>
+  );
+}
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured';
 
@@ -72,78 +90,68 @@ export function ContactSection() {
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <RevealOnScroll className="lg:col-span-5 space-y-4">
-            <a
-              href={`mailto:${PORTFOLIO_CONFIG.email}`}
-              className="glass-card bg-[#0B0B0B] flex items-center gap-4 p-5 rounded-xl hover:border-[#6B6B6B] transition-colors group"
-            >
-              <div className="w-11 h-11 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center">
-                <Mail className="w-5 h-5 text-[#FFFFFF]" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#6B6B6B]">
-                  Email
-                </p>
-                <p className="text-sm sm:text-base font-medium text-[#D9D9D9] group-hover:text-[#FFFFFF] transition-colors break-all">
-                  {PORTFOLIO_CONFIG.email}
-                </p>
-              </div>
-            </a>
+          <RevealOnScroll className="lg:col-span-5 grid grid-cols-2 gap-4 content-start">
+            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+              <a
+                href={`mailto:${PORTFOLIO_CONFIG.email}`}
+                aria-label="Send email"
+                title="Email"
+                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+              >
+                <Mail className="w-6 h-6" />
+              </a>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+                Email
+              </p>
+            </div>
 
-            <a
-              href={`tel:${PORTFOLIO_CONFIG.phone.replace(/\s+/g, '')}`}
-              className="glass-card bg-[#0B0B0B] flex items-center gap-4 p-5 rounded-xl hover:border-[#6B6B6B] transition-colors group"
-            >
-              <div className="w-11 h-11 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center">
-                <Phone className="w-5 h-5 text-[#FFFFFF]" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#6B6B6B]">
-                  Phone
-                </p>
-                <p className="text-sm sm:text-base font-medium text-[#D9D9D9] group-hover:text-[#FFFFFF] transition-colors">
-                  {PORTFOLIO_CONFIG.phone}
-                </p>
-              </div>
-            </a>
+            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+              <a
+                href={`https://wa.me/${PORTFOLIO_CONFIG.phone.replace(/\D+/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                title="WhatsApp"
+                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+              >
+                <WhatsAppIcon className="w-6 h-6" />
+              </a>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+                WhatsApp
+              </p>
+            </div>
 
-            <a
-              href={PORTFOLIO_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card bg-[#0B0B0B] flex items-center gap-4 p-5 rounded-xl hover:border-[#6B6B6B] transition-colors group"
-            >
-              <div className="w-11 h-11 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center">
-                <Linkedin className="w-5 h-5 text-[#FFFFFF]" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#6B6B6B]">
-                  LinkedIn
-                </p>
-                <p className="text-sm sm:text-base font-medium text-[#D9D9D9] group-hover:text-[#FFFFFF] transition-colors">
-                  Connect on LinkedIn
-                </p>
-              </div>
-            </a>
+            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+              <a
+                href={PORTFOLIO_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Connect on LinkedIn"
+                title="LinkedIn"
+                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+              >
+                <Linkedin className="w-6 h-6" />
+              </a>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+                LinkedIn
+              </p>
+            </div>
 
-            <a
-              href={PORTFOLIO_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card bg-[#0B0B0B] flex items-center gap-4 p-5 rounded-xl hover:border-[#6B6B6B] transition-colors group"
-            >
-              <div className="w-11 h-11 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center">
-                <Github className="w-5 h-5 text-[#FFFFFF]" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#6B6B6B]">
-                  GitHub
-                </p>
-                <p className="text-sm sm:text-base font-medium text-[#D9D9D9] group-hover:text-[#FFFFFF] transition-colors">
-                  Explore Repositories
-                </p>
-              </div>
-            </a>
+            <div className="glass-card bg-[#0B0B0B] flex flex-col items-center justify-center gap-3 p-7 rounded-xl hover:border-[#6B6B6B] transition-colors">
+              <a
+                href={PORTFOLIO_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore GitHub repositories"
+                title="GitHub"
+                className="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0B0B] hover:border-[#FFFFFF] hover:scale-105 transition-all duration-200"
+              >
+                <Github className="w-6 h-6" />
+              </a>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#D9D9D9]">
+                GitHub
+              </p>
+            </div>
           </RevealOnScroll>
 
           <RevealOnScroll className="lg:col-span-7" delayMs={100}>
