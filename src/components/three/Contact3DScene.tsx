@@ -17,10 +17,10 @@ function ContactSculpture() {
   return (
     <Float speed={1.5} floatIntensity={0.5}>
       <Torus ref={ringRef} args={[1.3, 0.06, 20, 90]}>
-        <meshStandardMaterial color="#C5A46D" metalness={0.85} roughness={0.2} />
+        <meshStandardMaterial color="#D9D9D9" metalness={0.85} roughness={0.2} />
       </Torus>
       <Octahedron args={[0.35]} position={[0, 0, 0]}>
-        <meshStandardMaterial color="#343D32" roughness={0.4} metalness={0.3} />
+        <meshStandardMaterial color="#333333" roughness={0.4} metalness={0.3} />
       </Octahedron>
     </Float>
   );
@@ -31,7 +31,7 @@ export function Contact3DScene() {
     <div className="h-56 w-full pointer-events-none" aria-hidden="true">
       <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 4.2], fov: 45 }} gl={{ alpha: true }}>
         <ambientLight intensity={0.9} />
-        <directionalLight position={[4, 4, 4]} intensity={1.2} color="#F4F1E8" />
+        <directionalLight position={[4, 4, 4]} intensity={1.2} color="#FFFFFF" />
         <ContactSculpture />
       </Canvas>
     </div>

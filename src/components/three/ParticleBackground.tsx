@@ -24,10 +24,10 @@ export function ParticleBackground() {
     const basePositions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color('#38BDF8'), // Electric Blue
-      new THREE.Color('#8B5CF6'), // Violet
-      new THREE.Color('#D946EF'), // Soft Magenta
-      new THREE.Color('#F472B6'), // Subtle Pink
+      new THREE.Color('#FFFFFF'), // Pure White
+      new THREE.Color('#D9D9D9'), // Silver Mist
+      new THREE.Color('#6B6B6B'), // Muted Steel
+      new THREE.Color('#333333'), // Graphite
     ];
 
     for (let i = 0; i < count; i++) {
@@ -83,7 +83,7 @@ export function ParticleBackground() {
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x8b5cf6,
+      color: 0x6b6b6b,
       transparent: true,
       opacity: 0.16,
       blending: THREE.AdditiveBlending,

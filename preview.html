@@ -16,14 +16,14 @@
         theme: {
           extend: {
             colors: {
-              ivory: '#702B40',
-              beige: '#A64C61',
-              'olive-deep': '#F1DDE0',
-              'olive-forest': '#A64C61',
-              'olive-charcoal': '#F1DDE0',
-              sage: '#D28B96',
-              gold: '#D28B96',
-              'grey-muted': '#D28B96',
+              ivory: '#0B0B0B',
+              beige: '#1A1A1A',
+              'olive-deep': '#FFFFFF',
+              'olive-forest': '#333333',
+              'olive-charcoal': '#D9D9D9',
+              sage: '#6B6B6B',
+              gold: '#FFFFFF',
+              'grey-muted': '#6B6B6B',
             },
             fontFamily: {
               heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
@@ -35,17 +35,17 @@
       };
     </script>
     <style>
-      body { font-family: 'Inter', 'DM Sans', system-ui, sans-serif; background-color: #1D1015; color: #F1DDE0; }
-      h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+      body { font-family: 'Inter', 'DM Sans', system-ui, sans-serif; background-color: #0B0B0B; color: #D9D9D9; }
+      h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; color: #FFFFFF; }
       .bg-sage-grid {
         background-image:
-          linear-gradient(to right, rgba(52, 61, 50, 0.05) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(52, 61, 50, 0.05) 1px, transparent 1px);
+          linear-gradient(to right, rgba(51, 51, 51, 0.35) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(51, 51, 51, 0.35) 1px, transparent 1px);
         background-size: 44px 44px;
       }
       .glass-card {
-        background: rgba(112, 43, 64, 0.55);
-        border: 1px solid rgba(210, 139, 150, 0.45);
+        background: rgba(26, 26, 26, 0.85);
+        border: 1px solid #333333;
         backdrop-filter: blur(10px);
       }
       @keyframes gentle-float {
@@ -56,81 +56,81 @@
       .animate-float-delayed { animation: gentle-float 7s ease-in-out 1.5s infinite; }
     </style>
   </head>
-  <body class="bg-[#1D1015] text-[#F1DDE0] antialiased overflow-x-hidden">
+  <body class="bg-[#0B0B0B] text-[#D9D9D9] antialiased overflow-x-hidden">
     <!-- Interactive 3D Scroll-Reactive Particle Background -->
     <canvas id="particle-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
     <!-- NAVBAR -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#1D1015]/90 backdrop-blur-md border-b border-[#F1DDE0]/10 py-3.5">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#333333] py-3.5">
       <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
         <a href="#home" class="flex items-center gap-3">
-          <span style="font-family: 'Syne', sans-serif;" class="w-9 h-9 rounded-md border border-[#D28B96] bg-[#A64C61] flex items-center justify-center text-sm font-bold text-[#F1DDE0]">
+          <span style="font-family: 'Syne', sans-serif;" class="w-9 h-9 rounded-md border border-[#6B6B6B] bg-[#1A1A1A] flex items-center justify-center text-sm font-bold text-[#FFFFFF]">
             NK
           </span>
-          <span style="font-family: 'Syne', sans-serif;" class="text-sm sm:text-base font-bold tracking-[0.16em] text-[#F1DDE0] uppercase">
+          <span style="font-family: 'Syne', sans-serif;" class="text-sm sm:text-base font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
             NITHISH KUMAR J
           </span>
         </a>
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#F1DDE0]/90">
-          <a href="#home" class="text-[#F1DDE0] font-semibold">Home</a>
-          <a href="#about" class="hover:text-[#F1DDE0] transition-colors">About</a>
-          <a href="#skills" class="hover:text-[#F1DDE0] transition-colors">Skills</a>
-          <a href="#experience" class="hover:text-[#F1DDE0] transition-colors">Experience</a>
-          <a href="#projects" class="hover:text-[#F1DDE0] transition-colors">Projects</a>
-          <a href="#certifications" class="hover:text-[#F1DDE0] transition-colors">Certifications</a>
-          <a href="#contact" class="hover:text-[#F1DDE0] transition-colors">Contact</a>
-          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-md bg-[#702B40] text-[#F1DDE0] border border-[#D28B96] hover:border-[#D28B96] hover:text-[#F1DDE0]/90 transition-all">
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#D9D9D9]/80">
+          <a href="#home" class="text-[#FFFFFF] font-semibold">Home</a>
+          <a href="#about" class="hover:text-[#FFFFFF] transition-colors">About</a>
+          <a href="#skills" class="hover:text-[#FFFFFF] transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-[#FFFFFF] transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-[#FFFFFF] transition-colors">Projects</a>
+          <a href="#certifications" class="hover:text-[#FFFFFF] transition-colors">Certifications</a>
+          <a href="#contact" class="hover:text-[#FFFFFF] transition-colors">Contact</a>
+          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-md bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] hover:bg-[#D9D9D9] hover:border-[#D9D9D9] transition-all">
             Let's Connect
           </a>
         </nav>
       </div>
     </header>
 
-    <!-- HERO (Warm Ivory &mdash; Clean Background + Pleasant Scroll 3D Motion) -->
+    <!-- HERO (Obsidian Black &mdash; Clean Background + Pleasant Scroll 3D Motion) -->
     <section id="home" class="relative z-10 min-h-screen flex items-center pt-28 pb-20 bg-transparent overflow-hidden">
       <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-7 space-y-7">
-            <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[#F1DDE0]/15 bg-[#A64C61]/80">
-              <span class="w-2 h-2 rounded-full bg-[#D28B96]"></span>
-              <span style="font-family: 'Syne', sans-serif;" class="text-xs font-semibold tracking-[0.2em] text-[#F1DDE0] uppercase">
+            <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[#333333] bg-[#1A1A1A]/90">
+              <span class="w-2 h-2 rounded-full bg-[#FFFFFF]"></span>
+              <span style="font-family: 'Syne', sans-serif;" class="text-xs font-semibold tracking-[0.2em] text-[#D9D9D9] uppercase">
                 HELLO, I'M NITHISH KUMAR J
               </span>
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#F1DDE0]">
-              Building the Future Through <span class="text-[#F1DDE0]/90">Cloud, Code &amp; Innovation.</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#D9D9D9]">
+              Building the Future Through <span class="text-[#FFFFFF]">Cloud, Code &amp; Innovation.</span>
             </h1>
-            <p class="text-base sm:text-lg text-[#F1DDE0]/90 leading-relaxed max-w-2xl">
+            <p class="text-base sm:text-lg text-[#D9D9D9]/80 leading-relaxed max-w-2xl">
               I'm an Electronics and Communication Engineering student passionate about Cloud Computing, DevOps, automation, and emerging technologies. I enjoy transforming ideas into practical solutions through continuous learning and hands-on experimentation.
             </p>
             <div class="flex flex-wrap items-center gap-4 pt-1">
-              <a href="#projects" class="px-6 py-3.5 rounded-md bg-[#702B40] text-[#F1DDE0] border border-[#D28B96]/50 font-semibold text-sm border border-[#F1DDE0] hover:border-[#D28B96] hover:text-[#F1DDE0]/90 transition-all shadow-sm">
+              <a href="#projects" class="px-6 py-3.5 rounded-md bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] font-semibold text-sm hover:bg-[#D9D9D9] hover:border-[#D9D9D9] transition-all shadow-sm">
                 Explore My Work &rarr;
               </a>
-              <a href="#contact" class="px-6 py-3.5 rounded-md border border-[#F1DDE0]/25 text-[#F1DDE0] font-medium text-sm hover:border-[#D28B96] hover:bg-[#A64C61] transition-all">
+              <a href="#contact" class="px-6 py-3.5 rounded-md border border-[#333333] text-[#D9D9D9] font-medium text-sm hover:border-[#6B6B6B] hover:bg-[#1A1A1A] hover:text-[#FFFFFF] transition-all">
                 Let's Connect
               </a>
             </div>
-            <div class="flex items-center gap-6 pt-3 border-t border-[#F1DDE0]/10 max-w-md text-sm text-[#F1DDE0]/90">
-              <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="hover:text-[#F1DDE0] transition-colors">LinkedIn</a>
-              <a href="https://github.com/NKDevops18" target="_blank" class="hover:text-[#F1DDE0] transition-colors">GitHub</a>
-              <a href="mailto:nithish.techops@gmail.com" class="hover:text-[#F1DDE0] transition-colors">Email</a>
+            <div class="flex items-center gap-6 pt-3 border-t border-[#333333] max-w-md text-sm text-[#D9D9D9]/75">
+              <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="hover:text-[#FFFFFF] transition-colors">LinkedIn</a>
+              <a href="https://github.com/NKDevops18" target="_blank" class="hover:text-[#FFFFFF] transition-colors">GitHub</a>
+              <a href="mailto:nithish.techops@gmail.com" class="hover:text-[#FFFFFF] transition-colors">Email</a>
             </div>
           </div>
 
           <div class="lg:col-span-5 flex justify-center lg:justify-end">
             <div class="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-[400px] lg:h-[400px] flex items-center justify-center">
-              <div class="absolute inset-3 rounded-2xl border border-[#D28B96]/40 bg-[#A64C61]/60"></div>
-              <div id="portrait-wrap" class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border-2 border-[#D28B96] bg-[#A64C61] shadow-xl">
+              <div class="absolute inset-3 rounded-2xl border border-[#333333] bg-[#1A1A1A]/70"></div>
+              <div id="portrait-wrap" class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border-2 border-[#6B6B6B] bg-[#1A1A1A] shadow-xl">
                 <img id="portrait-img" draggable="false" oncontextmenu="return false;" src="./public/profile.jpg" alt="Nithish Kumar J" class="w-full h-full object-cover object-top" />
               </div>
               <div class="animate-float-slow glass-card absolute -top-1 left-4 px-3 py-1.5 rounded-md shadow-sm">
-                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0] font-medium">CLOUD</span>
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#FFFFFF] font-medium">CLOUD</span>
               </div>
               <div class="animate-float-delayed glass-card absolute top-1/2 -right-4 px-3 py-1.5 rounded-md shadow-sm">
-                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0] font-medium">DEVOPS</span>
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#FFFFFF] font-medium">DEVOPS</span>
               </div>
               <div class="animate-float-slow glass-card absolute -bottom-2 left-10 px-3 py-1.5 rounded-md shadow-sm">
-                <span class="font-mono text-[11px] tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">AUTOMATION</span>
+                <span class="font-mono text-[11px] tracking-[0.18em] text-[#D9D9D9] font-semibold">AUTOMATION</span>
               </div>
             </div>
           </div>
@@ -138,103 +138,103 @@
       </div>
     </section>
 
-    <!-- ABOUT (Soft Beige) -->
-    <section id="about" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+    <!-- ABOUT (Charcoal Surface) -->
+    <section id="about" class="py-24 bg-[#1A1A1A] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">About</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">A Little About Me</h2>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9] font-medium">About</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-12">A Little About Me</h2>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#F1DDE0]/90">
-            <p>I'm <strong class="text-[#F1DDE0]">Nithish Kumar J</strong>, a third-year Electronics and Communication Engineering student with a growing interest in Cloud Computing and DevOps Engineering.</p>
+          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed text-[#D9D9D9]/85">
+            <p>I'm <strong class="text-[#FFFFFF]">Nithish Kumar J</strong>, a third-year Electronics and Communication Engineering student with a growing interest in Cloud Computing and DevOps Engineering.</p>
             <p>My journey revolves around understanding how technology works, exploring new tools, and developing practical technical skills.</p>
             <p>Alongside my academic background, I've gained initial industry exposure through an internship in sensor manufacturing and testing.</p>
             <p>Currently, I'm strengthening my knowledge in Linux, Python, Networking, AWS, Cloud Infrastructure, and DevOps practices.</p>
-            <p class="font-medium text-[#F1DDE0]">I believe in learning by building, experimenting, and consistently improving.</p>
+            <p class="font-medium text-[#FFFFFF]">I believe in learning by building, experimenting, and consistently improving.</p>
           </div>
           <div class="lg:col-span-5 space-y-4">
-            <div class="glass-card p-6 rounded-xl shadow-sm">
-              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">01 &mdash; EDUCATION</span>
-              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Electronics &amp; Communication Engineering</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mt-1">Third-Year Undergraduate</p>
+            <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333] shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#6B6B6B] font-semibold">01 &mdash; EDUCATION</span>
+              <h3 class="text-lg font-semibold text-[#FFFFFF] mt-1">Electronics &amp; Communication Engineering</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mt-1">Third-Year Undergraduate</p>
             </div>
-            <div class="glass-card p-6 rounded-xl shadow-sm">
-              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">02 &mdash; CAREER INTEREST</span>
-              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Cloud Engineering</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mt-1">DevOps &amp; Automation</p>
+            <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333] shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#6B6B6B] font-semibold">02 &mdash; CAREER INTEREST</span>
+              <h3 class="text-lg font-semibold text-[#FFFFFF] mt-1">Cloud Engineering</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mt-1">DevOps &amp; Automation</p>
             </div>
-            <div class="glass-card p-6 rounded-xl shadow-sm">
-              <span class="font-mono text-xs tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">03 &mdash; PROFESSIONAL FOCUS</span>
-              <h3 class="text-lg font-semibold text-[#F1DDE0] mt-1">Continuous Learning</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mt-1">Hands-on Development</p>
+            <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333] shadow-sm">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#6B6B6B] font-semibold">03 &mdash; PROFESSIONAL FOCUS</span>
+              <h3 class="text-lg font-semibold text-[#FFFFFF] mt-1">Continuous Learning</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mt-1">Hands-on Development</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS (Warm Ivory) -->
-    <section id="skills" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+    <!-- SKILLS (Obsidian Black) -->
+    <section id="skills" class="py-24 bg-[#0B0B0B] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Technical Skills</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Tools I Explore &amp; Technologies I Learn</h2>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9] font-medium">Technical Skills</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-12">Tools I Explore &amp; Technologies I Learn</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="glass-card p-7 rounded-xl">
-            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Programming &amp; Cloud</h3>
+            <h3 class="text-xl font-semibold text-[#FFFFFF] mb-4">Programming &amp; Cloud</h3>
             <div class="flex flex-wrap gap-2.5 text-sm">
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Python Programming (Basics)</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Web Design &amp; Development</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Networking</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">Linux <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">AWS <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Python Programming (Basics)</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Web Design &amp; Development</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Networking</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B]/70 border border-[#333333] text-[#D9D9D9]/75">Linux <span class="font-mono text-[10px] text-[#6B6B6B] ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B]/70 border border-[#333333] text-[#D9D9D9]/75">AWS <span class="font-mono text-[10px] text-[#6B6B6B] ml-1">LEARNING</span></span>
             </div>
           </div>
           <div class="glass-card p-7 rounded-xl">
-            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">DevOps &amp; Tools</h3>
+            <h3 class="text-xl font-semibold text-[#FFFFFF] mb-4">DevOps &amp; Tools</h3>
             <div class="flex flex-wrap gap-2.5 text-sm">
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Git &amp; GitHub</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">DevOps Tools <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#702B40] border border-[#F1DDE0]/10 text-[#F1DDE0]/90">Docker <span class="font-mono text-[10px] text-[#F1DDE0]/90 ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Git &amp; GitHub</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B]/70 border border-[#333333] text-[#D9D9D9]/75">DevOps Tools <span class="font-mono text-[10px] text-[#6B6B6B] ml-1">LEARNING</span></span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B]/70 border border-[#333333] text-[#D9D9D9]/75">Docker <span class="font-mono text-[10px] text-[#6B6B6B] ml-1">LEARNING</span></span>
             </div>
           </div>
           <div class="glass-card p-7 rounded-xl">
-            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Hardware, IoT &amp; Testing</h3>
+            <h3 class="text-xl font-semibold text-[#FFFFFF] mb-4">Hardware, IoT &amp; Testing</h3>
             <div class="flex flex-wrap gap-2.5 text-sm">
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">IoT Systems</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Sensor Testing &amp; Assembly</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Wire Testing &amp; Soldering</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Quality Inspection</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Basic Troubleshooting</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">IoT Systems</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Sensor Testing &amp; Assembly</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Wire Testing &amp; Soldering</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Quality Inspection</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Basic Troubleshooting</span>
             </div>
           </div>
           <div class="glass-card p-7 rounded-xl">
-            <h3 class="text-xl font-semibold text-[#F1DDE0] mb-4">Professional Skills</h3>
+            <h3 class="text-xl font-semibold text-[#FFFFFF] mb-4">Professional Skills</h3>
             <div class="flex flex-wrap gap-2.5 text-sm">
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Quick Learning</span>
-              <span class="px-3.5 py-2 rounded-lg bg-[#A64C61] border border-[#F1DDE0]/20 text-[#F1DDE0] font-medium">Communication Skills</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Quick Learning</span>
+              <span class="px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#6B6B6B] text-[#FFFFFF] font-medium">Communication Skills</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE (Forest Olive) -->
-    <section id="experience" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+    <!-- EXPERIENCE (Charcoal Surface) -->
+    <section id="experience" class="py-24 bg-[#1A1A1A] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90">Experience</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mt-2 mb-12">Where Learning Meets Industry</h2>
-        <div class="p-8 rounded-2xl bg-[#1D1015]/85 border border-[#D28B96]/35 shadow-lg">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#702B40]/10">
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9]">Experience</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-12">Where Learning Meets Industry</h2>
+        <div class="p-8 rounded-2xl bg-[#0B0B0B] border border-[#333333] shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#333333]">
             <div>
-              <span class="font-mono text-xs uppercase tracking-widest text-[#F1DDE0]/90">Engineering Intern</span>
-              <h3 class="text-2xl sm:text-3xl font-bold mt-1">JR Sensing &amp; Technologies</h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#D9D9D9]">Engineering Intern</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-[#FFFFFF] mt-1">JR Sensing &amp; Technologies</h3>
             </div>
             <div class="flex flex-wrap gap-3 text-xs font-mono">
-              <span class="px-3 py-1.5 rounded-md bg-[#A64C61] border border-[#702B40]/15 text-[#F1DDE0]/90">Hosur, Tamil Nadu</span>
-              <span class="px-3 py-1.5 rounded-md bg-[#A64C61] border border-[#D28B96]/40 text-[#F1DDE0]">April 2026 &ndash; Present</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1A1A1A] border border-[#333333] text-[#D9D9D9]">Hosur, Tamil Nadu</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1A1A1A] border border-[#6B6B6B] text-[#FFFFFF]">April 2026 &ndash; Present</span>
             </div>
           </div>
-          <p class="mt-6 text-[#F1DDE0]/80">Currently gaining practical industry exposure in sensor manufacturing, testing, and electronic component assembly.</p>
-          <ul class="mt-5 list-disc list-inside grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#F1DDE0]/90 marker:text-[#D28B96]">
+          <p class="mt-6 text-[#D9D9D9]/85">Currently gaining practical industry exposure in sensor manufacturing, testing, and electronic component assembly.</p>
+          <ul class="mt-5 list-disc list-inside grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#D9D9D9]/90 marker:text-[#FFFFFF]">
             <li>Temperature sensor testing and assembly.</li>
             <li>Wire functionality testing and lug assembly.</li>
             <li>Insulation Resistance (IR) testing and quality inspection.</li>
@@ -245,95 +245,95 @@
       </div>
     </section>
 
-    <!-- PROJECTS (Soft Beige &mdash; Space for Future Projects) -->
-    <section id="projects" class="py-24 bg-[#2B151D] text-[#F1DDE0]">
+    <!-- PROJECTS (Obsidian Black &mdash; Space for Future Projects) -->
+    <section id="projects" class="py-24 bg-[#0B0B0B] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Projects</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Things I've Built &amp; Explored</h2>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9] font-medium">Projects</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-12">Things I've Built &amp; Explored</h2>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
-              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 01</span>
-              <p class="font-mono text-xs text-[#F1DDE0]/90">Portfolio Architecture &amp; Editorial UI</p>
+            <div class="h-40 bg-[#1A1A1A] border-b border-[#333333] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#FFFFFF]">PROJECT 01</span>
+              <p class="font-mono text-xs text-[#D9D9D9]/75">Portfolio Architecture &amp; Editorial UI</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">Web Development</span>
-              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">Personal Portfolio Website</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">A responsive professional portfolio showcasing my technical journey, skills, and achievements.</p>
-              <span class="font-mono text-xs text-[#F1DDE0]/90">GitHub &amp; Live Demo link slot</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6B6B6B] font-semibold">Web Development</span>
+              <h3 class="text-xl font-bold text-[#FFFFFF] mt-2 mb-3">Personal Portfolio Website</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mb-6 flex-1">A responsive professional portfolio showcasing my technical journey, skills, and achievements.</p>
+              <span class="font-mono text-xs text-[#6B6B6B]">GitHub &amp; Live Demo link slot</span>
             </div>
           </div>
           <div class="glass-card rounded-2xl overflow-hidden flex flex-col border-dashed">
-            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
-              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 02</span>
-              <p class="font-mono text-xs text-[#F1DDE0]/90">Space Reserved for Upcoming Project</p>
+            <div class="h-40 bg-[#1A1A1A] border-b border-[#333333] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#FFFFFF]">PROJECT 02</span>
+              <p class="font-mono text-xs text-[#D9D9D9]/75">Space Reserved for Upcoming Project</p>
             </div>
-            <div class="p-7 flex-1 flex flex-col">
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">Cloud Engineering</span>
-              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">Cloud &amp; DevOps Project</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">Dedicated slot to add your upcoming AWS, Linux, Docker, or CI/CD project.</p>
-              <span class="font-mono text-xs text-[#F1DDE0]/90">Editable in portfolioData.ts</span>
+            <div class="p-7 flex-1 flex-col flex">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6B6B6B] font-semibold">Cloud Engineering</span>
+              <h3 class="text-xl font-bold text-[#FFFFFF] mt-2 mb-3">Cloud &amp; DevOps Project</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mb-6 flex-1">Dedicated slot to add your upcoming AWS, Linux, Docker, or CI/CD project.</p>
+              <span class="font-mono text-xs text-[#6B6B6B]">Editable in portfolioData.ts</span>
             </div>
           </div>
           <div class="glass-card rounded-2xl overflow-hidden flex flex-col border-dashed">
-            <div class="h-40 bg-[#A64C61] p-6 flex flex-col justify-between">
-              <span class="font-mono text-xs tracking-[0.2em] text-[#F1DDE0]/90">PROJECT 03</span>
-              <p class="font-mono text-xs text-[#F1DDE0]/90">Space Reserved for Upcoming Project</p>
+            <div class="h-40 bg-[#1A1A1A] border-b border-[#333333] p-6 flex flex-col justify-between">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#FFFFFF]">PROJECT 03</span>
+              <p class="font-mono text-xs text-[#D9D9D9]/75">Space Reserved for Upcoming Project</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F1DDE0]/90 font-semibold">IoT &amp; Electronics</span>
-              <h3 class="text-xl font-bold text-[#F1DDE0] mt-2 mb-3">IoT &amp; Sensor Application</h3>
-              <p class="text-sm text-[#F1DDE0]/90 mb-6 flex-1">Dedicated slot to add your upcoming IoT, sensor testing, or hardware project.</p>
-              <span class="font-mono text-xs text-[#F1DDE0]/90">Editable in portfolioData.ts</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6B6B6B] font-semibold">IoT &amp; Electronics</span>
+              <h3 class="text-xl font-bold text-[#FFFFFF] mt-2 mb-3">IoT &amp; Sensor Application</h3>
+              <p class="text-sm text-[#D9D9D9]/75 mb-6 flex-1">Dedicated slot to add your upcoming IoT, sensor testing, or hardware project.</p>
+              <span class="font-mono text-xs text-[#6B6B6B]">Editable in portfolioData.ts</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS (Warm Ivory &mdash; Space for Future Certifications) -->
-    <section id="certifications" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+    <!-- CERTIFICATIONS (Charcoal Surface &mdash; Space for Future Certifications) -->
+    <section id="certifications" class="py-24 bg-[#1A1A1A] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90 font-medium">Certifications &amp; Achievements</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-12">Learning Never Stops</h2>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9] font-medium">Certifications &amp; Achievements</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-12">Learning Never Stops</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="glass-card p-6 rounded-xl border-dashed">
-            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#2B151D] text-[#F1DDE0]/90">In Progress</span>
-            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">Cloud Computing / AWS</h3>
-            <p class="text-sm text-[#F1DDE0]/90 mt-1">Add Issuing Organization &amp; Credential Link</p>
+          <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333] border-dashed">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#1A1A1A] border border-[#333333] text-[#D9D9D9]/75">In Progress</span>
+            <h3 class="text-lg font-semibold text-[#FFFFFF] mt-4">Cloud Computing / AWS</h3>
+            <p class="text-sm text-[#D9D9D9]/75 mt-1">Add Issuing Organization &amp; Credential Link</p>
           </div>
-          <div class="glass-card p-6 rounded-xl border-dashed">
-            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#2B151D] text-[#F1DDE0]/90">In Progress</span>
-            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">DevOps &amp; Linux Fundamentals</h3>
-            <p class="text-sm text-[#F1DDE0]/90 mt-1">Add Issuing Organization &amp; Credential Link</p>
+          <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333] border-dashed">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#1A1A1A] border border-[#333333] text-[#D9D9D9]/75">In Progress</span>
+            <h3 class="text-lg font-semibold text-[#FFFFFF] mt-4">DevOps &amp; Linux Fundamentals</h3>
+            <p class="text-sm text-[#D9D9D9]/75 mt-1">Add Issuing Organization &amp; Credential Link</p>
           </div>
-          <div class="glass-card p-6 rounded-xl">
-            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#702B40] text-[#F1DDE0] border border-[#D28B96]/50">Completed</span>
-            <h3 class="text-lg font-semibold text-[#F1DDE0] mt-4">Technical Workshops &amp; Internship</h3>
-            <p class="text-sm text-[#F1DDE0]/90 mt-1">JR Sensing &amp; Technologies (2026)</p>
+          <div class="p-6 rounded-xl bg-[#0B0B0B] border border-[#333333]">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF]">Completed</span>
+            <h3 class="text-lg font-semibold text-[#FFFFFF] mt-4">Technical Workshops &amp; Internship</h3>
+            <p class="text-sm text-[#D9D9D9]/75 mt-1">JR Sensing &amp; Technologies (2026)</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT (Warm Ivory) -->
-    <section id="contact" class="py-24 bg-[#1D1015] text-[#F1DDE0]">
+    <!-- CONTACT (Obsidian Black) -->
+    <section id="contact" class="py-24 bg-[#0B0B0B] text-[#D9D9D9]">
       <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#F1DDE0]/90">Contact</span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F1DDE0] mt-2 mb-4">Have an Idea? Let's Build Something.</h2>
-        <p class="text-[#F1DDE0]/90 max-w-2xl mb-10">
-          Email: <a href="mailto:nithish.techops@gmail.com" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">nithish.techops@gmail.com</a> &nbsp;|&nbsp;
-          Phone: <span class="text-[#F1DDE0] font-medium">+91 8072376681</span> &nbsp;|&nbsp;
-          LinkedIn: <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">nithishj18</a> &nbsp;|&nbsp;
-          GitHub: <a href="https://github.com/NKDevops18" target="_blank" class="text-[#F1DDE0] font-medium underline decoration-[#D28B96]">NKDevops18</a>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#D9D9D9]">Contact</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FFFFFF] mt-2 mb-4">Have an Idea? Let's Build Something.</h2>
+        <p class="text-[#D9D9D9]/80 max-w-2xl mb-10">
+          Email: <a href="mailto:nithish.techops@gmail.com" class="text-[#FFFFFF] font-medium underline decoration-[#6B6B6B]">nithish.techops@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <span class="text-[#FFFFFF] font-medium">+91 8072376681</span> &nbsp;|&nbsp;
+          LinkedIn: <a href="https://www.linkedin.com/in/nithishj18" target="_blank" class="text-[#FFFFFF] font-medium underline decoration-[#6B6B6B]">nithishj18</a> &nbsp;|&nbsp;
+          GitHub: <a href="https://github.com/NKDevops18" target="_blank" class="text-[#FFFFFF] font-medium underline decoration-[#6B6B6B]">NKDevops18</a>
         </p>
       </div>
     </section>
 
-    <!-- FOOTER (Forest Olive) -->
-    <footer class="bg-[#A64C61] border-t border-[#702B40]/10 py-10 text-center text-xs text-[#F1DDE0]/90">
-      <p class="font-heading text-sm font-semibold tracking-[0.16em] text-[#F1DDE0] uppercase">NITHISH KUMAR J</p>
-      <p class="font-mono text-[#F1DDE0]/90 mt-1">"Learning. Building. Innovating."</p>
+    <!-- FOOTER (Charcoal Surface) -->
+    <footer class="bg-[#1A1A1A] border-t border-[#333333] py-10 text-center text-xs text-[#6B6B6B]">
+      <p class="font-heading text-sm font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase">NITHISH KUMAR J</p>
+      <p class="font-mono text-[#D9D9D9] mt-1">"Learning. Building. Innovating."</p>
       <p class="mt-3">&copy; 2026 NITHISH KUMAR J All Rights Reserved.</p>
     </footer>
 
@@ -360,9 +360,9 @@
         const basePositions = new Float32Array(count * 3);
         const colors = new Float32Array(count * 3);
         const palette = [
-          new THREE.Color('#38BDF8'),
-          new THREE.Color('#8B5CF6'),
-          new THREE.Color('#D946EF'),
+          new THREE.Color('#FFFFFF'),
+          new THREE.Color('#D9D9D9'),
+          new THREE.Color('#6B6B6B'),
         ];
 
         for (let i = 0; i < count; i++) {
@@ -411,7 +411,7 @@
         }
         const lineGeo = new THREE.BufferGeometry();
         lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-        const lineMat = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.14 });
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x6b6b6b, transparent: true, opacity: 0.14 });
         const lines = new THREE.LineSegments(lineGeo, lineMat);
         scene.add(lines);
 

@@ -27,33 +27,33 @@ function OrbitalSystem() {
   return (
     <group ref={groupRef}>
       <Float speed={1.8} rotationIntensity={0.3} floatIntensity={0.6}>
-        {/* Central Matte Deep-Olive Core */}
+        {/* Central Matte Charcoal Core */}
         <Icosahedron args={[1.15, 0]}>
           <meshStandardMaterial
-            color="#343D32"
+            color="#1A1A1A"
             roughness={0.45}
             metalness={0.25}
           />
         </Icosahedron>
 
-        {/* Champagne Gold Orbital Rings */}
+        {/* Silver & Steel Orbital Rings */}
         <Torus ref={ring1Ref} args={[1.9, 0.025, 16, 100]}>
-          <meshStandardMaterial color="#C5A46D" metalness={0.85} roughness={0.2} />
+          <meshStandardMaterial color="#FFFFFF" metalness={0.85} roughness={0.2} />
         </Torus>
         <Torus ref={ring2Ref} args={[2.35, 0.018, 16, 100]}>
-          <meshStandardMaterial color="#A3A98B" metalness={0.5} roughness={0.35} />
+          <meshStandardMaterial color="#6B6B6B" metalness={0.5} roughness={0.35} />
         </Torus>
       </Float>
 
       {/* Floating Tech Ecosystem Nodes */}
       <Float speed={2.2} floatIntensity={0.8}>
         <Octahedron args={[0.24]} position={[-2.2, 1.2, 0.4]}>
-          <meshStandardMaterial color="#C5A46D" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial color="#D9D9D9" metalness={0.8} roughness={0.2} />
         </Octahedron>
       </Float>
       <Float speed={1.6} floatIntensity={0.7}>
         <Octahedron args={[0.2]} position={[2.3, -1.0, -0.3]}>
-          <meshStandardMaterial color="#343D32" roughness={0.4} metalness={0.3} />
+          <meshStandardMaterial color="#333333" roughness={0.4} metalness={0.3} />
         </Octahedron>
       </Float>
     </group>
@@ -69,10 +69,10 @@ export function Hero3DScene() {
         gl={{ antialias: true, alpha: true }}
       >
         <ambientLight intensity={0.85} />
-        <directionalLight position={[5, 5, 5]} intensity={1.2} color="#F4F1E8" />
-        <pointLight position={[-4, -3, 3]} intensity={0.6} color="#C5A46D" />
+        <directionalLight position={[5, 5, 5]} intensity={1.2} color="#FFFFFF" />
+        <pointLight position={[-4, -3, 3]} intensity={0.6} color="#D9D9D9" />
         <OrbitalSystem />
-        <ContactShadows position={[0, -2.6, 0]} opacity={0.2} scale={8} blur={2.5} color="#343D32" />
+        <ContactShadows position={[0, -2.6, 0]} opacity={0.25} scale={8} blur={2.5} color="#0B0B0B" />
         <Environment preset="city" />
       </Canvas>
     </div>

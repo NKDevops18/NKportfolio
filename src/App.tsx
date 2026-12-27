@@ -12,7 +12,7 @@ import { SkillsSection } from './components/SkillsSection';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#F4F1E8] text-[#30352F] overflow-x-hidden">
+    <div className="min-h-screen bg-[#0B0B0B] text-[#D9D9D9] overflow-x-hidden">
       <LoadingScreen />
       <Navbar />
       <main>
