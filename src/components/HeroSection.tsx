@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolioData';
 import { ParticlePortraitCanvas } from './ParticlePortraitCanvas';
 
@@ -420,54 +419,9 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
             className="mt-5 md:mt-6"
             style={{ opacity: finalReady ? 1 : 0 }}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <p className="text-sm sm:text-base md:text-lg text-[#D9D9D9] font-medium tracking-[0.01em]">
-                Nithish Kumar J <span className="text-[#6B6B6B] mx-1.5">&middot;</span> Cloud &amp; DevOps Engineer
-              </p>
-
-              <a
-                href="#contact"
-                className="self-start sm:self-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#FFFFFF] text-[#0B0B0B] border border-[#FFFFFF] text-sm font-semibold hover:bg-[#D9D9D9] hover:border-[#D9D9D9] transition-colors shadow-sm"
-              >
-                Contact
-              </a>
-            </div>
-
-            {/* Preserve all existing hero navigation & social links unobtrusively */}
-            <div className="mt-7 pt-5 border-t border-[#333333]/80 flex flex-wrap items-center gap-x-6 gap-y-3 max-w-xl">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9] hover:text-[#FFFFFF] transition-colors font-medium"
-              >
-                <span>Explore My Work</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
-                href={PORTFOLIO_CONFIG.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={PORTFOLIO_CONFIG.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={`mailto:${PORTFOLIO_CONFIG.email}`}
-                className="inline-flex items-center gap-1.5 text-sm text-[#D9D9D9]/80 hover:text-[#FFFFFF] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Email</span>
-              </a>
-            </div>
+            <p className="text-sm sm:text-base md:text-lg text-[#D9D9D9] font-medium tracking-[0.01em]">
+              Nithish Kumar J <span className="text-[#6B6B6B] mx-1.5">&middot;</span> Cloud &amp; DevOps Engineer
+            </p>
           </div>
         </div>
       </div>
