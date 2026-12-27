@@ -399,21 +399,15 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
       <div className="relative z-30 w-full max-w-[1600px] mx-auto px-6 lg:px-12 pb-8 sm:pb-10 lg:pb-12">
         <div
           ref={metaBlockRef}
-          className="max-w-xs sm:max-w-sm"
+          className="max-w-sm sm:max-w-md"
           style={{ opacity: finalReady ? 1 : 0 }}
         >
           <p className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.06em] text-[#D6F7E8] uppercase leading-tight drop-shadow-sm">
             Nithish Kumar J
           </p>
-          <p className="font-body text-xs sm:text-sm lg:text-base text-[#5EBE97] font-medium tracking-[0.02em] mt-1">
-            Cloud &amp; DevOps Engineer
+          <p className="font-body text-xs sm:text-sm lg:text-base text-[#5EBE97] font-medium tracking-[0.02em] mt-1.5">
+            Aspiring Cloud &amp; DevOps Engineer
           </p>
-          <a
-            href="#contact"
-            className="mt-4 inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]/50 font-body text-sm font-semibold hover:bg-[#5EBE97] hover:text-[#071D16] hover:border-[#5EBE97] transition-colors shadow-sm"
-          >
-            Contact
-          </a>
         </div>
       </div>
     </section>
