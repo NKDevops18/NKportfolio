@@ -140,7 +140,7 @@ export function ColorParticlePortrait({
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit portrait cleanly without stretching, centered horizontally and anchored to bottom
+      // Fit portrait cleanly without stretching, anchored to the bottom-right corner
       const boxAspect = height / width;
       if (imgAspect > boxAspect) {
         drawH = height;
@@ -149,7 +149,7 @@ export function ColorParticlePortrait({
         drawW = width;
         drawH = drawW * imgAspect;
       }
-      offsetX = (width - drawW) * 0.5;
+      offsetX = width - drawW;
       offsetY = height - drawH;
     };
 

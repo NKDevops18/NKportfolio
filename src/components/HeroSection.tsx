@@ -377,14 +377,12 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         </h1>
       </div>
 
-      {/* LAYER 3 (z-20): Centred natural-colour transparent cutout photo IN FRONT of PORTFOLIO, ~80vh, bottom-anchored */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center items-end">
-        <div className="w-[92vw] sm:w-[78vw] md:w-[72vw] max-w-[780px] h-[60svh] sm:h-[70svh] md:h-[80vh]">
-          <ColorParticlePortrait
-            imageSrc={PORTFOLIO_CONFIG.profileColorCutout}
-            progressRef={portraitProgressRef}
-          />
-        </div>
+      {/* LAYER 3 (z-20): Natural-colour emerald blazer transparent cutout IN FRONT of PORTFOLIO, bottom-right corner, slightly larger */}
+      <div className="pointer-events-none absolute right-0 bottom-0 z-20 flex justify-end items-end w-[94vw] sm:w-[78vw] md:w-[50vw] max-w-[920px] h-[60svh] sm:h-[68svh] md:h-[86vh] lg:h-[88vh] md:max-h-[calc(100svh-76px)]">
+        <ColorParticlePortrait
+          imageSrc={PORTFOLIO_CONFIG.profileColorCutout}
+          progressRef={portraitProgressRef}
+        />
       </div>
 
       {/* Subtle bottom gradient scrim so bottom-left copy reads sharply (taller on mobile over shirt) */}
