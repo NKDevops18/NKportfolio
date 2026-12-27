@@ -56,9 +56,9 @@ function portraitSilhouetteMask(nx: number, ny: number): number {
 
   const edgeFade =
     smoothstep(0.0, 0.08, nx) *
-    smoothstep(0.0, 0.08, 1 - nx) *
+    smoothstep(0.0, 0.1, 1 - nx) *
     smoothstep(0.015, 0.085, ny) *
-    smoothstep(0.0, 0.14, 1 - ny);
+    smoothstep(0.0, 0.16, 1 - ny);
 
   return Math.min(1, Math.max(headMask, bodyMask)) * edgeFade;
 }
@@ -386,7 +386,7 @@ export function ParticlePortraitCanvas({
       }
 
       // 2) Crisp animated B&W portrait layer materializing cleanly through the particles
-      const photoAlpha = prefersReduced ? 0.96 : smoothstep(0.45, 0.96, rawP) * 0.96;
+      const photoAlpha = prefersReduced ? 0.92 : smoothstep(0.45, 0.96, rawP) * 0.9;
       if (photoAlpha > 0.01) {
         const settleScale = prefersReduced ? 1 : 1.045 - smoothstep(0.45, 1.0, rawP) * 0.045;
         const breathe = prefersReduced ? 1 : 1 + Math.sin(timeSec * 0.85) * 0.006;
@@ -417,10 +417,10 @@ export function ParticlePortraitCanvas({
 
       // 3) Interactive monochrome stipple particles:
       //    - Full intensity while swirling in to form the portrait
-      //    - Settle to a shimmering interactive aura over the crisp B&W photo
+      //    - Settle to a visibly shimmering interactive aura over the crisp B&W photo
       const particlePresence = prefersReduced
-        ? 0.26
-        : 1 - smoothstep(0.65, 1.0, rawP) * 0.68; // 1.0 during swirl -> 0.32 living shimmer
+        ? 0.34
+        : 1 - smoothstep(0.65, 1.0, rawP) * 0.45; // 1.0 during swirl -> 0.55 living shimmer
       const hoverRadius = isMobile ? 64 : 102;
       const hoverRadiusSq = hoverRadius * hoverRadius;
       const pointerX = pointerRef.current.x;
@@ -482,7 +482,7 @@ export function ParticlePortraitCanvas({
         );
         if (finalAlpha <= 0.025) continue;
 
-        const size = pt.size * (scatter > 0.05 ? 0.8 + scatter * 0.55 : 0.92 + hoverBoost * 0.5);
+        const size = pt.size * (scatter > 0.05 ? 0.85 + scatter * 0.55 : 1.08 + hoverBoost * 0.65);
         ctx.fillStyle = `rgba(${pt.shade},${pt.shade},${pt.shade},${finalAlpha.toFixed(3)})`;
         ctx.fillRect(drawX - size * 0.5, drawY - size * 0.5, size, size);
       }

@@ -402,8 +402,8 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
       {/* Hero Foreground Text Block:
           - Desktop: left side, lower portion, max-width leaves portrait clear
           - Mobile: cleanly below the top-right portrait */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 pb-12 md:pb-16 lg:pb-20 mt-auto flex flex-col justify-end md:min-h-[100svh]">
-        <div className="w-full md:max-w-[58%] lg:max-w-[57%]">
+      <div className="pointer-events-none relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 pb-12 md:pb-16 lg:pb-20 mt-auto flex flex-col justify-end md:min-h-[100svh]">
+        <div className="pointer-events-auto w-full md:max-w-[58%] lg:max-w-[57%]">
           <h1
             ref={targetTitleRef}
             className="inline-block hero-gradient-text uppercase select-none tracking-[-0.02em] leading-[0.92]"
@@ -472,12 +472,13 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Subtle bottom fade into About section (#1A1A1A) */}
+      {/* Subtle seamless bottom fade into About section (#1A1A1A) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 z-10"
         style={{
-          background: 'linear-gradient(to bottom, rgba(5,5,7,0) 0%, rgba(26,26,26,0.92) 100%)',
+          background:
+            'linear-gradient(to bottom, rgba(5,5,7,0) 0%, rgba(5,5,7,0.65) 55%, rgba(26,26,26,0.95) 100%)',
         }}
       />
     </section>
