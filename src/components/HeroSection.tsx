@@ -408,6 +408,14 @@ export function HeroSection({ onRevealNavbar }: HeroSectionProps) {
           <p className="font-body text-xs sm:text-sm lg:text-base text-[#5EBE97] font-medium tracking-[0.02em] mt-1.5">
             Aspiring Cloud &amp; DevOps Engineer
           </p>
+          <div className="mt-5 pt-4 border-t border-[#174D38]/80 max-w-xs">
+            <p className="font-heading text-base sm:text-lg lg:text-xl font-bold tracking-[0.06em] text-[#D6F7E8] uppercase leading-tight drop-shadow-sm">
+              RUDIX DIGITAL LAB
+            </p>
+            <p className="font-body text-xs sm:text-sm text-[#5EBE97] font-medium tracking-[0.02em] mt-1">
+              HEB-Head of Ebook
+            </p>
+          </div>
         </div>
       </div>
     </section>
