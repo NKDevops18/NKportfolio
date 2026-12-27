@@ -36,59 +36,6 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-/**
- * Computes a soft silhouette mask tailored to an opaque portrait photo
- * (head/hair oval + widening shoulders/torso) so studio walls melt cleanly
- * into the near-black hero background.
- */
-function portraitSilhouetteMask(nx: number, ny: number): number {
-  // Head & hair oval (centered slightly right to match portrait framing)
-  const hx = (nx - 0.545) / 0.245;
-  const hy = (ny - 0.295) / 0.29;
-  const headDist = Math.sqrt(hx * hx + hy * hy);
-  const headMask = 1 - smoothstep(0.75, 1.04, headDist);
-
-  // Shoulders & blazer body (lower half widening smoothly toward edges)
-  const bx = (nx - 0.5) / 0.57;
-  const by = (ny - 0.91) / 0.46;
-  const bodyDist = Math.sqrt(bx * bx + by * by);
-  const bodyMask = (1 - smoothstep(0.73, 1.03, bodyDist)) * smoothstep(0.42, 0.56, ny);
-
-  const edgeFade =
-    smoothstep(0.0, 0.08, nx) *
-    smoothstep(0.0, 0.1, 1 - nx) *
-    smoothstep(0.015, 0.085, ny) *
-    smoothstep(0.0, 0.16, 1 - ny);
-
-  return Math.min(1, Math.max(headMask, bodyMask)) * edgeFade;
-}
-
-/**
- * Soft wall-suppression multiplier for opaque studio portraits (keeps warm
- * skin/ears, dark hair, and clothing untouched while smoothly fading out
- * neutral studio walls on the left/right of the head).
- */
-function studioWallFade(nx: number, ny: number, lum: number, sat: number): number {
-  if (ny >= 0.56) return 1;
-  const isNeutral = 1 - smoothstep(0.05, 0.14, sat);
-
-  // Left bright cream wall / vertical strip
-  if (nx < 0.39) {
-    const posFade = smoothstep(0.28, 0.39, nx);
-    const brightWall = smoothstep(0.16, 0.32, lum) * isNeutral;
-    return 1 - brightWall * (1 - posFade);
-  }
-
-  // Right neutral dark grey wall
-  if (nx > 0.71) {
-    const posFade = smoothstep(0.81, 0.71, nx);
-    const greyWall = smoothstep(0.08, 0.18, lum) * isNeutral;
-    return 1 - greyWall * (1 - posFade);
-  }
-
-  return 1;
-}
-
 function detectTransparency(img: HTMLImageElement): boolean {
   const probeW = 64;
   const probeH = Math.max(1, Math.round(probeW * (img.naturalHeight / Math.max(1, img.naturalWidth))));
@@ -108,15 +55,24 @@ function detectTransparency(img: HTMLImageElement): boolean {
 }
 
 /**
- * Builds a crisp, high-contrast monochrome B&W portrait canvas with soft
- * feathered masking so it blends seamlessly into #050507.
+ * Fallback silhouette mask only used if someone replaces the PNG with an opaque JPG.
  */
+function opaqueFallbackMask(nx: number, ny: number): number {
+  const hx = (nx - 0.545) / 0.245;
+  const hy = (ny - 0.295) / 0.29;
+  const headMask = 1 - smoothstep(0.76, 1.04, Math.sqrt(hx * hx + hy * hy));
+  const bx = (nx - 0.5) / 0.56;
+  const by = (ny - 0.91) / 0.45;
+  const bodyMask = (1 - smoothstep(0.74, 1.02, Math.sqrt(bx * bx + by * by))) * smoothstep(0.42, 0.56, ny);
+  return Math.min(1, Math.max(headMask, bodyMask)) * smoothstep(0, 0.14, 1 - ny);
+}
+
 function buildMonochromePortraitCanvas(
   img: HTMLImageElement,
   hasTransparency: boolean,
   isMobile: boolean
 ): HTMLCanvasElement {
-  const targetW = isMobile ? 420 : 620;
+  const targetW = isMobile ? 480 : 720;
   const aspect = img.naturalHeight / Math.max(1, img.naturalWidth);
   const targetH = Math.round(targetW * aspect);
 
@@ -127,52 +83,31 @@ function buildMonochromePortraitCanvas(
   if (!ctx) return canvas;
 
   ctx.drawImage(img, 0, 0, targetW, targetH);
+
+  // When using our pre-graded transparent PNG cutout, keep its exact crisp monochrome pixels & alpha!
+  if (hasTransparency) {
+    return canvas;
+  }
+
+  // Fallback for opaque JPGs
   const imgData = ctx.getImageData(0, 0, targetW, targetH);
   const data = imgData.data;
-
   for (let y = 0; y < targetH; y++) {
     const ny = y / Math.max(1, targetH - 1);
     for (let x = 0; x < targetW; x++) {
       const nx = x / Math.max(1, targetW - 1);
       const idx = (y * targetW + x) * 4;
-      const r = data[idx];
-      const g = data[idx + 1];
-      const b = data[idx + 2];
-      const a = data[idx + 3] / 255;
-
-      const rN = r / 255;
-      const gN = g / 255;
-      const bN = b / 255;
-      const sat = Math.max(rN, gN, bN) - Math.min(rN, gN, bN);
-      const rawLum = 0.299 * rN + 0.587 * gN + 0.114 * bN;
-
-      // High-contrast studio black-and-white grade (subtle silver S-curve)
-      let lum = Math.max(0, Math.min(1, (rawLum - 0.04) / 0.92));
-      // Gentle S-curve for rich skin midtones, deep blacks, bright crisp shirt
-      lum = lum * lum * (3 - 2 * lum) * 0.42 + Math.pow(lum, 0.88) * 0.58;
-      // Slight shadow lift in hair/blazer so silhouette stays legible on #050507
-      if (ny < 0.3 && rawLum < 0.12) {
-        lum = Math.max(lum, rawLum * 1.35 + 0.025);
-      }
-      const bw = Math.round(Math.min(255, Math.max(0, lum * 250)));
-
-      let alpha = a;
-      if (!hasTransparency) {
-        const mask = portraitSilhouetteMask(nx, ny);
-        const wall = studioWallFade(nx, ny, rawLum, sat);
-        alpha = mask * wall;
-      } else {
-        // Gentle bottom fade even for transparent PNGs
-        alpha = a * smoothstep(0.0, 0.12, 1 - ny);
-      }
-
+      const lum = Math.pow(
+        Math.max(0, Math.min(1, ((0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255 - 0.04) / 0.92)),
+        0.9
+      );
+      const bw = Math.round(lum * 250);
       data[idx] = bw;
       data[idx + 1] = bw;
       data[idx + 2] = bw;
-      data[idx + 3] = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+      data[idx + 3] = Math.round(opaqueFallbackMask(nx, ny) * 255);
     }
   }
-
   ctx.putImageData(imgData, 0, 0);
   return canvas;
 }
@@ -182,7 +117,7 @@ function buildParticlesFromImage(
   hasTransparency: boolean,
   isMobile: boolean
 ): Particle[] {
-  const sampleW = isMobile ? 124 : 185;
+  const sampleW = isMobile ? 128 : 196;
   const aspect = img.naturalHeight / Math.max(1, img.naturalWidth);
   const sampleH = Math.round(sampleW * aspect);
 
@@ -196,7 +131,7 @@ function buildParticlesFromImage(
   const data = ctx.getImageData(0, 0, sampleW, sampleH).data;
 
   const particles: Particle[] = [];
-  const maxParticles = isMobile ? 2600 : 6200;
+  const maxParticles = isMobile ? 2800 : 6800;
 
   for (let y = 0; y < sampleH; y++) {
     for (let x = 0; x < sampleW; x++) {
@@ -209,20 +144,10 @@ function buildParticlesFromImage(
       const nx = x / Math.max(1, sampleW - 1);
       const ny = y / Math.max(1, sampleH - 1);
 
-      const rN = r / 255;
-      const gN = g / 255;
-      const bN = b / 255;
-      const sat = Math.max(rN, gN, bN) - Math.min(rN, gN, bN);
-      const lum = 0.299 * rN + 0.587 * gN + 0.114 * bN;
+      const mask = hasTransparency ? a : opaqueFallbackMask(nx, ny);
+      if (mask < 0.22) continue;
 
-      let mask = 1;
-      if (hasTransparency) {
-        if (a < 0.25) continue;
-        mask = a;
-      } else {
-        mask = portraitSilhouetteMask(nx, ny) * studioWallFade(nx, ny, lum, sat);
-        if (mask < 0.12) continue;
-      }
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
       // Edge strength highlights hair outline, eyes, collar, watch & blazer lapels
       const xL = Math.max(0, x - 1);
@@ -233,23 +158,16 @@ function buildParticlesFromImage(
       const iR = (y * sampleW + xR) * 4;
       const iU = (yU * sampleW + x) * 4;
       const iD = (yD * sampleW + x) * 4;
-      const gx =
-        (0.299 * (data[iR] - data[iL]) +
-          0.587 * (data[iR + 1] - data[iL + 1]) +
-          0.114 * (data[iR + 2] - data[iL + 2])) /
-        255;
-      const gy =
-        (0.299 * (data[iD] - data[iU]) +
-          0.587 * (data[iD + 1] - data[iU + 1]) +
-          0.114 * (data[iD + 2] - data[iU + 2])) /
-        255;
-      const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) * 3.8);
+      const gx = (data[iR] - data[iL]) / 255;
+      const gy = (data[iD] - data[iU]) / 255;
+      const gAlpha = Math.abs(data[iR + 3] - data[iL + 3]) / 255 + Math.abs(data[iD + 3] - data[iU + 3]) / 255;
+      const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) * 3.8 + gAlpha * 0.6);
 
-      const tone = Math.pow(Math.max(0, Math.min(1, (lum - 0.06) / 0.88)), 0.88);
-      const visual = Math.min(1, tone * 0.72 + edge * 0.55);
+      const tone = Math.pow(Math.max(0, Math.min(1, (lum - 0.05) / 0.9)), 0.88);
+      const visual = Math.min(1, tone * 0.72 + edge * 0.58);
 
       const rand = hash2d(x, y);
-      const keepProb = Math.min(0.92, (0.04 + visual * 0.62) * mask);
+      const keepProb = Math.min(0.92, (0.045 + visual * 0.6) * mask);
       if (rand > keepProb) continue;
 
       const jitterX = (hash2d(x + 13, y + 7) - 0.5) * 0.004;
@@ -260,8 +178,8 @@ function buildParticlesFromImage(
       const zDepth = 0.6 + hash2d(x + 59, y + 31) * 0.9;
 
       const shade = Math.round(Math.min(255, Math.max(155, 150 + visual * 105)));
-      const alpha = Math.min(0.95, (0.3 + visual * 0.65) * mask);
-      const size = (isMobile ? 0.9 : 1.0) + (visual > 0.55 ? 0.65 : 0.25);
+      const alpha = Math.min(0.94, (0.3 + visual * 0.64) * mask);
+      const size = (isMobile ? 0.95 : 1.05) + (visual > 0.55 ? 0.65 : 0.25);
 
       particles.push({
         tx: nx + jitterX,
@@ -317,7 +235,7 @@ export function ParticlePortraitCanvas({
     let bwPortrait: HTMLCanvasElement | null = null;
     let hasTransparency = false;
     let imageLoaded = false;
-    let imgAspect = 1.095;
+    let imgAspect = 789 / 720;
     let isVisible = true;
     let isPageVisible = !document.hidden;
     let rafId = 0;
@@ -338,7 +256,7 @@ export function ParticlePortraitCanvas({
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit portrait cleanly anchored to bottom-right inside its container
+      // Fit portrait cleanly without ever stretching/distorting, anchored bottom-right
       const boxAspect = height / width;
       if (imgAspect > boxAspect) {
         drawH = height;
@@ -361,71 +279,39 @@ export function ParticlePortraitCanvas({
       // Smooth cubic ease-out for swirl assembly
       const p = 1 - Math.pow(1 - rawP, 3);
       const scatter = 1 - p;
-      const swirlSpin = scatter * 2.2;
+      const swirlSpin = scatter * 2.1;
 
       const cx = offsetX + drawW * 0.54;
-      const cy = offsetY + drawH * 0.36;
+      const cy = offsetY + drawH * 0.38;
 
-      // 1) Soft monochrome halo glow behind head so dark hair separates cleanly from #050507
-      const haloAlpha = smoothstep(0.35, 1.0, rawP) * 0.14;
-      if (haloAlpha > 0.005) {
-        const haloR = drawW * 0.46;
-        const grad = ctx.createRadialGradient(
-          offsetX + drawW * 0.545,
-          offsetY + drawH * 0.31,
-          haloR * 0.08,
-          offsetX + drawW * 0.545,
-          offsetY + drawH * 0.31,
-          haloR
-        );
-        grad.addColorStop(0, `rgba(255,255,255,${haloAlpha.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(217,217,217,${(haloAlpha * 0.38).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(5,5,7,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      // 2) Crisp animated B&W portrait layer materializing cleanly through the particles
-      const photoAlpha = prefersReduced ? 0.92 : smoothstep(0.45, 0.96, rawP) * 0.9;
+      // 1) Pure transparent B&W portrait cutout (NO background halo so giant PORTFOLIO shows cleanly behind!)
+      const photoAlpha = prefersReduced ? 0.96 : smoothstep(0.42, 0.95, rawP) * 0.96;
       if (photoAlpha > 0.01) {
-        const settleScale = prefersReduced ? 1 : 1.045 - smoothstep(0.45, 1.0, rawP) * 0.045;
-        const breathe = prefersReduced ? 1 : 1 + Math.sin(timeSec * 0.85) * 0.006;
+        const settleScale = prefersReduced ? 1 : 1.04 - smoothstep(0.42, 1.0, rawP) * 0.04;
+        const breathe = prefersReduced ? 1 : 1 + Math.sin(timeSec * 0.85) * 0.005;
         const s = settleScale * breathe;
         const wScaled = drawW * s;
         const hScaled = drawH * s;
         const px = offsetX + (drawW - wScaled) * 0.5;
-        const py = offsetY + (drawH - hScaled) * 0.8;
+        const py = offsetY + (drawH - hScaled);
 
         ctx.save();
         ctx.globalAlpha = photoAlpha;
         ctx.drawImage(bwPortrait, px, py, wScaled, hScaled);
-
-        // Subtle drifting monochrome light sheen (keeps the portrait feeling alive!)
-        if (!prefersReduced && rawP > 0.9) {
-          ctx.globalCompositeOperation = 'source-atop';
-          const sweep = ((timeSec * 0.16) % 1.8) - 0.4;
-          const sx = offsetX + sweep * drawW;
-          const sheen = ctx.createLinearGradient(sx - drawW * 0.25, 0, sx + drawW * 0.25, drawH);
-          sheen.addColorStop(0, 'rgba(255,255,255,0)');
-          sheen.addColorStop(0.5, 'rgba(255,255,255,0.08)');
-          sheen.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = sheen;
-          ctx.fillRect(offsetX, offsetY, drawW, drawH);
-        }
         ctx.restore();
       }
 
-      // 3) Interactive monochrome stipple particles:
-      //    - Full intensity while swirling in to form the portrait
-      //    - Settle to a visibly shimmering interactive aura over the crisp B&W photo
+      // 2) Interactive monochrome stipple particles:
+      //    - Full intensity while swirling in to assemble the portrait
+      //    - Settle to a refined shimmering dust layer that gently parts on mouse hover
       const particlePresence = prefersReduced
-        ? 0.34
-        : 1 - smoothstep(0.65, 1.0, rawP) * 0.45; // 1.0 during swirl -> 0.55 living shimmer
-      const hoverRadius = isMobile ? 64 : 102;
+        ? 0.24
+        : 1 - smoothstep(0.62, 1.0, rawP) * 0.68; // 1.0 swirl -> 0.32 living shimmer
+      const hoverRadius = isMobile ? 64 : 108;
       const hoverRadiusSq = hoverRadius * hoverRadius;
       const pointerX = pointerRef.current.x;
       const pointerY = pointerRef.current.y;
-      const pointerActive = pointerRef.current.active && rawP > 0.7 && !prefersReduced;
+      const pointerActive = pointerRef.current.active && rawP > 0.68 && !prefersReduced;
 
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
@@ -441,12 +327,10 @@ export function ParticlePortraitCanvas({
           x = targetX * p + (cx + Math.cos(theta) * dist) * scatter;
           y = targetY * p + (cy + Math.sin(theta) * dist * 0.85) * scatter;
         } else if (!prefersReduced) {
-          // Subtle living drift once assembled
-          x += Math.sin(timeSec * 0.9 + pt.twinklePhase) * 0.55;
-          y += Math.cos(timeSec * 0.75 + pt.twinklePhase * 1.3) * 0.55;
+          x += Math.sin(timeSec * 0.85 + pt.twinklePhase) * 0.55;
+          y += Math.cos(timeSec * 0.72 + pt.twinklePhase * 1.3) * 0.55;
         }
 
-        // Gentle mouse repulsion with damped spring return + hover sparkle boost
         let hoverBoost = 0;
         if (pointerActive) {
           const dx = x + pt.ox - pointerX;
@@ -455,10 +339,10 @@ export function ParticlePortraitCanvas({
           if (distSq < hoverRadiusSq && distSq > 0.01) {
             const dist = Math.sqrt(distSq);
             const t = 1 - dist / hoverRadius;
-            const force = t * 2.4;
+            const force = t * 2.5;
             pt.vx += (dx / dist) * force;
             pt.vy += (dy / dist) * force;
-            hoverBoost = t * 0.65;
+            hoverBoost = t * 0.72;
           }
         }
 
@@ -477,12 +361,12 @@ export function ParticlePortraitCanvas({
           ? 1
           : 0.78 + Math.sin(timeSec * 1.9 + pt.twinklePhase) * 0.22;
         const finalAlpha = Math.min(
-          0.96,
+          0.95,
           pt.alpha * Math.min(1, rawP * 1.6) * (particlePresence + hoverBoost) * twinkle
         );
         if (finalAlpha <= 0.025) continue;
 
-        const size = pt.size * (scatter > 0.05 ? 0.85 + scatter * 0.55 : 1.08 + hoverBoost * 0.65);
+        const size = pt.size * (scatter > 0.05 ? 0.85 + scatter * 0.55 : 1.0 + hoverBoost * 0.7);
         ctx.fillStyle = `rgba(${pt.shade},${pt.shade},${pt.shade},${finalAlpha.toFixed(3)})`;
         ctx.fillRect(drawX - size * 0.5, drawY - size * 0.5, size, size);
       }
@@ -586,7 +470,7 @@ export function ParticlePortraitCanvas({
     <canvas
       ref={canvasRef}
       className={`block w-full h-full ${className}`}
-      aria-label="Animated black and white portrait of Nithish Kumar J"
+      aria-label="Transparent animated black and white portrait of Nithish Kumar J"
     />
   );
 }
