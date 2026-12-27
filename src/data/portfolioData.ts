@@ -156,8 +156,8 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'A responsive professional portfolio showcasing my technical journey, skills, and achievements.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
-    githubUrl: '',
-    liveUrl: '',
+    githubUrl: 'https://github.com/NKDevops18/NKportfolio',
+    liveUrl: 'https://nithish-portfolio-rouge.vercel.app/',
     imagePlaceholderLabel: 'Portfolio Architecture & Editorial UI',
   },
   {
